@@ -151,7 +151,9 @@ html.theme-instant :not(.theme-switch, .theme-switch *) {
    The old page stays put; the new page is clipped to a circle from the switch.
    The default cross-fade is turned off so only the circle moves. */
 ::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-new(root),
+::view-transition-old(theme-switch),
+::view-transition-new(theme-switch) {
   animation: none;
   mix-blend-mode: normal;
 }
