@@ -3,6 +3,8 @@
   Pops up when the page loads, breathes, blinks, looks around, waves, dances, flies,
   peeks and strolls along the bottom edge. Eyes follow the pointer. Hover: it bounces
   happily. Click: anticipation, jump, hearts (click fast for a spin, faster for dizzy).
+  Knows the clock (greets by time of day, eats at meal times, wears a nightcap late, sleeps sooner),
+  perches on cards and images, cheers when an article ends, reacts to scroll and dark mode.
   Falls asleep after 25s without pointer movement. Styles live in assets/custom.css
   ("Bubble creature"), which also explains the animation layers.
 */}}
@@ -11,15 +13,6 @@
   <span class="cr-say" aria-hidden="true"></span>
   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
     <defs>
-      <radialGradient id="cr-body" cx="0.35" cy="0.28" r="0.9">
-        <stop offset="0" stop-color="#d4e0ff"/>
-        <stop offset="0.5" stop-color="#7f9dff"/>
-        <stop offset="1" stop-color="#5e6ad2"/>
-      </radialGradient>
-      <radialGradient id="cr-shade" cx="0.5" cy="0.4" r="0.6">
-        <stop offset="0.7" stop-color="#2a2f8f" stop-opacity="0"/>
-        <stop offset="1" stop-color="#2a2f8f" stop-opacity="0.28"/>
-      </radialGradient>
       <clipPath id="cr-mouth-clip"><path d="M42 62.5q8 13 16 0z"/></clipPath>
     </defs>
 
@@ -33,17 +26,21 @@
 
     <g class="cr-lean"><g class="cr-travel"><g class="cr-hop"><g class="cr-body">
       <g class="cr-wings">
-        <path class="cr-wing cr-wing-l" d="M36 46Q10 30 14 10Q32 16 38 38Z" fill="#fff" fill-opacity="0.9" stroke="#5e6ad2" stroke-width="1.5" stroke-linejoin="round"/>
-        <path class="cr-wing cr-wing-r" d="M64 46Q90 30 86 10Q68 16 62 38Z" fill="#fff" fill-opacity="0.9" stroke="#5e6ad2" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="cr-wing cr-wing-l" d="M36 46Q10 30 14 10Q32 16 38 38Z" fill="#fff" fill-opacity="0.9" stroke="#2980b9" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="cr-wing cr-wing-r" d="M64 46Q90 30 86 10Q68 16 62 38Z" fill="#fff" fill-opacity="0.9" stroke="#2980b9" stroke-width="1.5" stroke-linejoin="round"/>
       </g>
       <ellipse class="cr-foot cr-foot-l" cx="38" cy="90" rx="8" ry="4.5"/>
       <ellipse class="cr-foot cr-foot-r" cx="62" cy="90" rx="8" ry="4.5"/>
       <path class="cr-arm cr-arm-l" d="M18 58q-12 2-12 12"/>
       <path class="cr-arm cr-arm-r" d="M82 58q12 2 12 12"/>
 
-      <circle cx="50" cy="54" r="34" fill="url(#cr-body)"/>
-      <circle cx="50" cy="54" r="34" fill="url(#cr-shade)"/>
+      <circle cx="50" cy="54" r="34" fill="#2980b9"/>
       <ellipse cx="34" cy="32" rx="8" ry="4.5" fill="#fff" opacity="0.55" transform="rotate(-25 34 32)"/>
+      <g class="cr-cap">
+        <path d="M29 28Q38 2 64 5Q80 8 86 26Q70 12 54 16Q40 19 29 28Z" fill="#3b3f9e"/>
+        <path d="M28 29Q50 14 73 27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="86" cy="26" r="4.5" fill="#fff"/>
+      </g>
 
       <g class="cr-face">
         <g class="cr-eye">
@@ -99,6 +96,12 @@
     var busy = null;       // name of the running action, if any
     var endAct = null;     // ends it cleanly
     var X = 0;             // horizontal offset from home, in px (0 = home, negative = left)
+    var Y = 0;             // vertical offset, negative = up (used when perched)
+    var leapRaf = 0;
+    var followRaf = 0;
+    var bornAt = Date.now();
+    var lastEat = 0;
+    var fedMem = {};
     var walking = false;
     var walkRaf = 0;
     var hovering = false;
@@ -130,6 +133,39 @@
     function look(x, y) { setVar('--px', x.toFixed(2) + 'px'); setVar('--py', y.toFixed(2) + 'px'); }
     function face(x, y) { setVar('--fx', x.toFixed(2) + 'px'); setVar('--fy', y.toFixed(2) + 'px'); }
     function relax() { look(0, 0); face(0, 0); setVar('--lean', '0deg'); root.classList.remove('is-curious'); }
+
+    // ----- The clock -----
+    var MEALS = [
+      { n: 'breakfast', a: 7, b: 10, f: ['\uD83E\uDD50', '\uD83C\uDF73', '\uD83E\uDD5E'] },
+      { n: 'lunch', a: 12, b: 14, f: ['\uD83C\uDF55', '\uD83C\uDF54', '\uD83C\uDF5C', '\uD83C\uDF2E'] },
+      { n: 'snack time', a: 16, b: 17, f: ['\uD83C\uDF6A', '\uD83C\uDF69', '\uD83C\uDF4E', '\uD83E\uDDC1'] },
+      { n: 'dinner', a: 19, b: 21, f: ['\uD83C\uDF5D', '\uD83C\uDF63', '\uD83C\uDF5B', '\uD83E\uDD58'] }
+    ];
+    var SNACKS = ['\uD83C\uDF6A', '\uD83C\uDF69', '\uD83C\uDF4E', '\uD83C\uDF6B', '\uD83C\uDF53'];
+    function hour() { return new Date().getHours(); }
+    function night() { var h = hour(); return h >= 22 || h < 6; }
+    function syncNight() { root.classList.toggle('is-night', night()); }
+    function greeting() {
+      var h = hour();
+      return h < 5 ? 'still up?' : h < 12 ? 'good morning' : h < 17 ? 'good afternoon' : h < 22 ? 'good evening' : 'it is late...';
+    }
+    function clock() { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+    function meal() {
+      var h = hour();
+      for (var i = 0; i < MEALS.length; i++) if (h >= MEALS[i].a && h < MEALS[i].b) return MEALS[i];
+      return null;
+    }
+    function mealKey(m) { return 'cr-fed-' + new Date().toDateString() + '-' + m.n; }
+    function fed(m) {
+      var k = mealKey(m);
+      if (fedMem[k]) return true;
+      try { return localStorage.getItem(k) === '1'; } catch (e) { return false; }
+    }
+    function markFed(m) {
+      var k = mealKey(m);
+      fedMem[k] = true;
+      try { localStorage.setItem(k, '1'); } catch (e) {}
+    }
 
     // ----- Floating hearts and sparkles -----
     function burst(n, set) {
@@ -179,7 +215,7 @@
     }
 
     // ----- Sleep: yawn, doze off; wake with a stretch -----
-    function arm() { later('sleep', drowsy, 25000); }
+    function arm() { later('sleep', drowsy, night() ? 10000 : 25000); }
     function drowsy() {
       if (busy || hovering || walking) { later('sleep', drowsy, 4000); return; }
       pulse('is-yawn', 1500, true);
@@ -264,6 +300,9 @@
       if (busy === 'fly' || busy === 'peek') { burst(3, MIX); return; }
 
       cancelAct();
+      // Hungry at mealtime: a click is an invitation to eat.
+      var m = meal();
+      if (m && !fed(m) && startAct('eat', true)) return;
       root.classList.remove('is-boop', 'is-spin', 'is-dizzy');
       void root.offsetWidth;
 
@@ -283,7 +322,7 @@
       } else {
         burst(3, MIX);
         if (!greeted) { greeted = true; speak('hi!', 1500); }
-        else if (Math.random() < 0.5) speak(pick(LINES), 1400);
+        else if (Math.random() < 0.5) speak(pick(LINES.concat(['it is ' + clock(), greeting()])), 1700);
       }
     }
     root.addEventListener('click', boop);
@@ -293,10 +332,10 @@
       var m = parseFloat(getComputedStyle(root).right) || 20;
       return -Math.max(0, window.innerWidth - root.offsetWidth - m * 2);
     }
-    function setX(v) {
-      X = v;
-      root.style.transform = 'translate3d(' + v.toFixed(2) + 'px,0,0)';
+    function place() {
+      root.style.transform = 'translate3d(' + X.toFixed(2) + 'px,' + Y.toFixed(2) + 'px,0)';
     }
+    function setX(v) { X = v; place(); }
     function haltWalk() {
       walking = false;
       cancelAnimationFrame(walkRaf);
@@ -341,15 +380,54 @@
 
     // ----- Little actions, picked at random while idle -----
     var ACTS = { wave: 1900, dance: 2500, fly: 3800, love: 3200, peek: 3400, shy: 1700, look: 2800 };
-    var ORDER = ['look', 'look', 'walk', 'walk', 'wave', 'wave', 'dance', 'fly', 'love', 'peek', 'shy'];
+    var ORDER = ['look', 'look', 'walk', 'walk', 'wave', 'wave', 'dance', 'fly', 'love', 'peek', 'shy', 'perch', 'perch', 'eat'];
+
+    // ----- Living on the page: leap onto things and sit there -----
+    var PERCH = '.post-card, article h2, article img, article pre, article blockquote, article figure, .reach-me, footer';
+    function edge(prop) { return parseFloat(getComputedStyle(root)[prop]) || 20; }
+    function feetHome() { return window.innerHeight - edge('bottom') - root.offsetHeight + root.offsetHeight * 0.945; }
+    function pickPerch() {
+      var vh = window.innerHeight, ok = [];
+      [].forEach.call(document.querySelectorAll(PERCH), function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 140 && r.top > 110 && r.top < vh - 150) ok.push(el);
+      });
+      return ok.length ? pick(ok) : null;
+    }
+    function leap(toY, ms, cb) {
+      cancelAnimationFrame(leapRaf);
+      var y0 = Y, t0 = null;
+      (function f(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / ms);
+        var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        Y = y0 + (toY - y0) * e - Math.sin(Math.PI * p) * 38;
+        place();
+        if (p < 1) leapRaf = requestAnimationFrame(f);
+        else { Y = toY; place(); if (cb) cb(); }
+      })(performance.now());
+    }
+    // While perched, ride along with the thing it sits on as the page scrolls.
+    function follow(el) {
+      cancelAnimationFrame(followRaf);
+      (function f() {
+        if (!el.isConnected) { cancelAct(); return; }
+        var r = el.getBoundingClientRect();
+        if (r.top < 70 || r.top > window.innerHeight - 60) { cancelAct(); return; }
+        Y = r.top - feetHome();
+        place();
+        followRaf = requestAnimationFrame(f);
+      })();
+    }
     var lastAct = '';
 
     function at(ms, fn) { seq.push(setTimeout(fn, ms)); }
     function cancelAct() { if (endAct) endAct(); }
 
-    function startAct(name) {
-      if (busy || hovering || reduce) return false;
-      if (has('is-sleepy') || has('is-yawn') || has('is-happy') || has('is-arrive')) return false;
+    function startAct(name, force) {
+      if (busy || reduce) return false;
+      if (!force && (hovering || has('is-sleepy') || has('is-yawn') || has('is-happy') || has('is-arrive'))) return false;
+      var foodEl = null;
       busy = name;
       root.classList.add('is-busy', 'is-' + name);
       var over = false;
@@ -359,14 +437,78 @@
         seq.forEach(clearTimeout); seq = [];
         clearInterval(T.pour);
         clearTimeout(T.act);
-        if (name === 'walk') haltWalk();
-        if (name === 'look' || name === 'peek') relax();
+        if (walking) haltWalk();
+        if (foodEl) foodEl.remove();
+        if (name === 'look' || name === 'peek' || name === 'perch' || name === 'eat') relax();
+        if (name === 'perch') {
+          cancelAnimationFrame(followRaf);
+          if (Y < -2) leap(0, 380, function () { pulse('is-land', 400, true); });
+          root.classList.remove('is-leap', 'is-sit');
+        }
         root.classList.remove('is-busy', 'is-' + name);
         busy = null;
         endAct = null;
       };
 
       if (name === 'walk') { walkSomewhere(endAct); return true; }
+
+      if (name === 'perch') {
+        var el = pickPerch();
+        if (!el) { endAct(); return false; }
+        var rr = el.getBoundingClientRect();
+        var home = window.innerWidth - edge('right') - root.offsetWidth / 2;
+        T.act = setTimeout(endAct, 45000);
+        walkTo(clamp(rand(rr.left + 30, rr.right - 30) - home, bounds(), 0), function () {
+          root.classList.add('is-leap');
+          at(190, function () {
+            leap(el.getBoundingClientRect().top - feetHome(), 650, function () {
+              root.classList.remove('is-leap');
+              root.classList.add('is-sit');
+              pulse('is-land', 400, true);
+              follow(el);
+              at(700, function () { speak(pick(['nice view', 'cozy up here', 'hi from up here']), 1600); });
+              clearTimeout(T.act);
+              T.act = setTimeout(endAct, rand(7000, 11000));
+            });
+          });
+        });
+        return true;
+      }
+
+      if (name === 'eat') {
+        var m = meal();
+        var foods = m ? m.f : SNACKS;
+        lastEat = Date.now();
+        if (m) markFed(m);
+        var side = root.getBoundingClientRect().left < 70 ? 1 : -1;
+        setVar('--lean', (side * 6) + 'deg');
+        look(side * 2.4, 1.6); face(side * 1.8, 0.8);
+        speak(m ? m.n + '!' : 'snack?', 1100);
+        pulse('is-rumble', 1000, true);
+        at(900, function () {
+          foodEl = document.createElement('span');
+          foodEl.className = 'cr-food';
+          foodEl.textContent = pick(foods);
+          if (side > 0) { foodEl.style.left = 'auto'; foodEl.style.right = '-30px'; }
+          fx.appendChild(foodEl);
+        });
+        [2000, 2800, 3600].forEach(function (ms, i) {
+          at(ms, function () {
+            pulse('is-chomp', 500, true);
+            if (foodEl) foodEl.style.transform = 'scale(' + [0.7, 0.4, 0.15][i] + ')';
+          });
+        });
+        at(4200, function () {
+          if (foodEl) { foodEl.remove(); foodEl = null; }
+          setVar('--lean', '0deg'); look(0, 0); face(0, 0);
+          pulse('is-full', 900, true);
+          pulse('is-happy', 1100, true);
+          burst(2);
+          speak(Math.random() < 0.3 ? '*burp*' : 'yum!', 1300);
+        });
+        T.act = setTimeout(endAct, 5400);
+        return true;
+      }
       if (name === 'love') {
         burst(1);
         T.pour = setInterval(function () { burst(1); }, 300);
@@ -391,13 +533,54 @@
     function schedule() {
       later('sched', function () {
         if (!document.hidden && !has('is-sleepy')) {
-          var n, tries = 0;
-          do { n = pick(ORDER); } while (n === lastAct && tries++ < 6);
-          if (startAct(n)) lastAct = n;
+          var m = meal();
+          if (m && !fed(m) && Date.now() - bornAt > 6000) {
+            if (startAct('eat')) lastAct = 'eat';
+          } else {
+            var n, tries = 0;
+            do { n = pick(ORDER); } while (n === lastAct && tries++ < 6);
+            if (n === 'eat' && (night() || Date.now() - lastEat < 600000)) n = 'look';
+            if (startAct(n)) lastAct = n;
+          }
         }
         schedule();
       }, rand(5500, 10000));
     }
+
+    // ----- The page around it: scrolling, finishing an article, the theme switch -----
+    var lastSY = window.scrollY;
+    var finished = false;
+    window.addEventListener('scroll', function () {
+      var sy = window.scrollY, dy = sy - lastSY;
+      lastSY = sy;
+      if (Math.abs(dy) < 2) return;
+      wake();
+      if (!busy && !hovering && !walking) {
+        look(0, dy > 0 ? 2.2 : -2.2); face(0, dy > 0 ? 1.2 : -1.2);
+        later('scroll-look', function () { if (!busy && !hovering && !walking) { look(0, 0); face(0, 0); } }, 600);
+      }
+      var doc = document.documentElement;
+      if (!finished && document.querySelector('article') && doc.scrollHeight > window.innerHeight * 1.8 &&
+          sy + window.innerHeight >= doc.scrollHeight - 40) {
+        finished = true;
+        if (reduce) return;
+        if (busy === 'fly' || busy === 'peek') { burst(5, MIX); speak('you finished!', 2200); return; }
+        cancelAct();
+        pulse('is-happy', 1100, true); pulse('is-boop', 1000, true); pulse('is-spin', 1000, true);
+        burst(6, MIX);
+        speak('you finished!', 2200);
+      }
+    }, { passive: true });
+
+    var wasDark = document.documentElement.classList.contains('dark');
+    new MutationObserver(function () {
+      var dark = document.documentElement.classList.contains('dark');
+      if (dark === wasDark) return;
+      wasDark = dark;
+      if (reduce) return;
+      pulse('is-startled', 500, true);
+      speak(dark ? 'lights out!' : 'lights on!', 1500);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // ----- Boot: entrance, greeting, then life -----
     function arrive() {
@@ -406,10 +589,12 @@
         startAct('wave');
         var seen = false;
         try { seen = sessionStorage.getItem('cr-hi') === '1'; sessionStorage.setItem('cr-hi', '1'); } catch (e) {}
-        if (!seen) { greeted = true; speak('hi!', 1800); }
+        if (!seen) { greeted = true; speak(greeting(), 2000); }
       }
     }
     setTimeout(arrive, reduce ? 0 : 1900);
+    syncNight();
+    setInterval(syncNight, 60000);
     blinkLoop();
     arm();
     if (!reduce) schedule();

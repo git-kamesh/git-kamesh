@@ -514,7 +514,7 @@ article nav a {
   opacity: 0.5;
   transition: opacity 0.25s;
 }
-.creature:is(.is-hover, .is-happy, .is-shy, .is-stretch, .is-love) .cr-cheek {
+.creature:is(.is-hover, .is-happy, .is-shy, .is-stretch, .is-love, .is-full) .cr-cheek {
   opacity: 1;
 }
 
@@ -527,10 +527,10 @@ article nav a {
   opacity: 1;
 }
 .creature:is(.is-hover, .is-happy, .is-dance, .is-wave, .is-fly, .is-stretch, .is-yawn,
-    .is-startled, .is-sleepy, .is-shy, .is-dizzy) .cr-m-smile {
+    .is-startled, .is-sleepy, .is-shy, .is-dizzy, .is-chomp, .is-leap) .cr-m-smile {
   opacity: 0;
 }
-.creature:is(.is-hover, .is-happy, .is-dance, .is-wave, .is-fly, .is-stretch, .is-yawn) .cr-m-open {
+.creature:is(.is-hover, .is-happy, .is-dance, .is-wave, .is-fly, .is-stretch, .is-yawn, .is-chomp, .is-leap) .cr-m-open {
   opacity: 1;
 }
 .creature:is(.is-startled, .is-sleepy) .cr-m-open {
@@ -566,7 +566,7 @@ article nav a {
 /* ----- Arms ----- */
 .creature .cr-arm {
   fill: none;
-  stroke: #5e6ad2;
+  stroke: #2980b9;
   stroke-width: 6;
   stroke-linecap: round;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -575,8 +575,8 @@ article nav a {
 .creature .cr-arm-r { transform-origin: 82px 58px; }
 .creature:is(.is-hover) .cr-arm-l { transform: rotate(32deg); }
 .creature:is(.is-hover) .cr-arm-r { transform: rotate(-32deg); }
-.creature:is(.is-happy, .is-fly) .cr-arm-l { transform: rotate(55deg); }
-.creature:is(.is-happy, .is-fly) .cr-arm-r { transform: rotate(-55deg); }
+.creature:is(.is-happy, .is-fly, .is-leap) .cr-arm-l { transform: rotate(55deg); }
+.creature:is(.is-happy, .is-fly, .is-leap) .cr-arm-r { transform: rotate(-55deg); }
 .creature.is-stretch .cr-arm-l { transform: rotate(80deg); }
 .creature.is-stretch .cr-arm-r { transform: rotate(-80deg); }
 .creature.is-wave .cr-arm-r { animation: cr-wave 1.8s ease-in-out; }
@@ -604,7 +604,7 @@ article nav a {
 
 /* ----- Feet ----- */
 .creature .cr-foot {
-  fill: #4a55b8;
+  fill: #1f6391;
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
@@ -887,6 +887,80 @@ article nav a {
   86% { transform: translateY(-12px); }
   94% { transform: translateY(3px); }
   100% { transform: translateY(0); }
+}
+
+/* ======================= Time, food, and life on the page ======================= */
+
+/* Nightcap, worn between 22:00 and 06:00. */
+.creature .cr-cap { display: none; }
+.creature.is-night .cr-cap { display: inline; }
+
+/* Food drops in beside it (see the eat action in partials/creature.html). */
+.creature .cr-food {
+  position: absolute;
+  left: -30px;
+  bottom: -4px;
+  font-size: 1.5rem;
+  line-height: 1;
+  transform-origin: 50% 100%;
+  transition: transform 0.22s ease-out;
+  animation: cr-food-drop 0.75s cubic-bezier(0.3, 0, 0.6, 1) backwards;
+}
+@keyframes cr-food-drop {
+  0% { transform: translateY(-190px) rotate(-30deg); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateY(0) rotate(8deg); }
+  82% { transform: translateY(-10px) rotate(-4deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+.creature.is-eat .cr-arm-l { transform: rotate(35deg); }
+.creature.is-eat .cr-arm-r { transform: rotate(-35deg); }
+.creature.is-rumble .cr-hop { animation: cr-wiggle 0.25s ease-in-out 4; }
+.creature.is-chomp .cr-m-open { animation: cr-chomp 0.5s ease-in-out; }
+.creature.is-chomp .cr-hop { animation: cr-nom 0.5s ease-in-out; }
+@keyframes cr-chomp {
+  0%, 100% { transform: scale(0.6, 0.4); }
+  40% { transform: scale(1.2, 1.5); }
+}
+@keyframes cr-nom {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: translateY(-3px) scale(0.97, 1.05); }
+  70% { transform: scale(1.05, 0.95); }
+}
+.creature.is-full .cr-hop { animation: cr-full 0.9s ease-out; }
+@keyframes cr-full {
+  0%, 100% { transform: scale(1, 1); }
+  25% { transform: scale(1.1, 0.96); }
+  55% { transform: scale(1.06, 1); }
+}
+
+/* Perch: leaps onto a card or image, dangles its feet, hops back down. */
+.creature.is-leap .cr-hop { animation: cr-leap 0.95s cubic-bezier(0.3, 0, 0.4, 1); }
+@keyframes cr-leap {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.14, 0.82); }
+  32%, 82% { transform: scale(0.92, 1.12); }
+  100% { transform: scale(1, 1); }
+}
+.creature.is-land .cr-hop { animation: cr-land 0.4s ease-out; }
+@keyframes cr-land {
+  0% { transform: scale(1.15, 0.82); }
+  60% { transform: scale(0.97, 1.04); }
+  100% { transform: scale(1, 1); }
+}
+.creature.is-sit .cr-hop { transform: scale(1.04, 0.96); }
+.creature.is-sit .cr-lean { animation: cr-perch-sway 3.2s ease-in-out infinite; }
+.creature:is(.is-sit, .is-leap) .cr-shadow { opacity: 0; }
+.creature.is-sit .cr-foot { transform-origin: 50% 0; }
+.creature.is-sit .cr-foot-l { animation: cr-dangle 1.2s ease-in-out infinite; }
+.creature.is-sit .cr-foot-r { animation: cr-dangle 1.2s ease-in-out infinite -0.6s; }
+@keyframes cr-dangle {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-14deg); }
+}
+@keyframes cr-perch-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
 }
 
 /* Entrance: pops up from below the edge when the page loads. */
