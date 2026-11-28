@@ -14,6 +14,8 @@ Stealth won't remain stealth forever. Better radars and wider satellite imaging 
 
 I don't believe cheap drones are effective in full-scale wars. The Armenia and Azerbaijan conflict can't really be used as a reference, since both are very small countries by land mass. What we need are UCAVs, and progress there is also good, with HAL's CATS Warrior and DRDO's Ghatak.
 
-We also need integrated battle units. Each unit would have around 5,000 defence personnel and act like a mini defence force, with fighters, light attack helicopters, fast attack craft, tanks and artillery. Unlike regular forces, the unit would be made up of special forces with cutting-edge weapons. Its goal would be to destroy the enemy and break their morale, so that regular forces can move in and take over.
+We also need integrated battle units. Each unit would have around 5,000 defence personnel and act like a mini defence force, with fighters, light attack helicopters, fast attack craft, tanks and artillery. Unlike regular forces, the unit would be made up of special forces with cutting-edge weapons.
+
+Its goal would be to destroy the enemy and break their morale, so that regular forces can move in and take over.
 
 {{< include "reachout.md" >}}

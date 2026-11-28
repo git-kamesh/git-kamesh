@@ -12,6 +12,8 @@ Peace of mind comes with a strong financial backup. If we fail, it should not de
 
 The longer we survive, the higher our chance of winning. So our first strategy should be protecting ourselves.
 
-In war, there is no rulebook. Competitors will try to exploit our weaknesses, clients will negotiate to their advantage, and the market will not be kind. So be tough first. Fight to win, not just to take part. Build your empire brick by brick, defend your ground, and when the right moment comes, strike with precision to claim what is yours.
+In war, there is no rulebook. Competitors will try to exploit our weaknesses, clients will negotiate to their advantage, and the market will not be kind. So be tough first. Fight to win, not just to take part.
+
+Build your empire brick by brick, defend your ground, and when the right moment comes, strike with precision to claim what is yours.
 
 {{< include "reachout.md" >}}

@@ -12,7 +12,9 @@ The past three years were full of learning, challenges, and the joy of building 
 
 As I turn the page to a new chapter, it's a mix of excitement and reflection. Testsigma will always be a special part of my journey, the place where I grew both personally and professionally.
 
-A special thanks to Pratheep Velicherla and Rukmangada Kandyala. Thank you for believing in me early on and giving me the chance to build the core UI and architecture of the product. Trusting someone with only two or three years of professional experience is rare, and I will always be thankful for that confidence. Your openness to my ideas, and the space you gave me to implement them, meant a lot.
+A special thanks to Pratheep Velicherla and Rukmangada Kandyala. Thank you for believing in me early on and giving me the chance to build the core UI and architecture of the product.
+
+Trusting someone with only two or three years of professional experience is rare, and I will always be thankful for that confidence. Your openness to my ideas, and the space you gave me to implement them, meant a lot.
 
 I'm looking forward to what's next, and I'll be cheering for Testsigma's continued growth and success from afar.
 

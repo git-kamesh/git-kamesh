@@ -8,7 +8,9 @@ tags = ["random-thought", "business", "leadership"]
 
 God is the one who created demons. So why would God do that?
 
-Because when things go wrong with people, and God wants to teach them a lesson, he sends a demon instead of getting involved directly. That way he keeps his face as the saviour. If things go out of control, people pray to God, and God resolves it through damage control. Nobody's reputation is hurt, and God stays the god of protection.
+Because when things go wrong with people, and God wants to teach them a lesson, he sends a demon instead of getting involved directly. That way he keeps his face as the saviour. If things go out of control, people pray to God, and God resolves it through damage control.
+
+Nobody's reputation is hurt, and God stays the god of protection.
 
 The same is true for the face of a company. It is an unwritten rule, and I'm not an exception to it.
 
