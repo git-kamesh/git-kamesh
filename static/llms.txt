@@ -1,0 +1,27 @@
+# kamesh.work
+
+> Personal blog of Kamesh Sethupathi, a frontend engineer in Bengaluru, India. It covers frontend engineering (JavaScript, React, Webpack), startups and product building, leadership, and AI and small language models.
+
+## Key pages
+
+- [Home](https://kamesh.work/): all posts, newest first
+- [About](https://kamesh.work/about/): background, roles, skills and education
+- [Products](https://kamesh.work/products/): past products and side projects
+- [RSS feed](https://kamesh.work/index.xml): new posts as they're published
+
+## Popular posts
+
+- [Small Models, Big Use Cases](https://kamesh.work/posts/small-models-big-use-cases/): why small open language models can run on everyday hardware
+- [WebPack Loader vs Plugin](https://kamesh.work/posts/webpack-plugin-vs-loader/): the difference between Webpack loaders and plugins
+- [JavaScript Promises Are Like Ordering Biryani](https://kamesh.work/posts/javascript-promises-are-like-ordering-biryani/): an everyday analogy for promises
+- [Use Device Type React Hook](https://kamesh.work/posts/use-device-type-react-hook/): a React hook for detecting device type
+- [JS Match Media API](https://kamesh.work/posts/js-match-media-api/): responsive behaviour with window.matchMedia
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/kameshsethupathi/)
+- [GitHub](https://github.com/git-kamesh)
+
+## Optional
+
+- [Sitemap](https://kamesh.work/sitemap.xml)

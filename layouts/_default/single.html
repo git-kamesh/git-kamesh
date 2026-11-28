@@ -10,6 +10,11 @@
       {{ if .Date }}
       <time>{{ .Date | time.Format ":date_medium" }}</time>
       {{ end }}<!---->
+      {{/* Shown only when a post sets lastmod in its front matter, so the date is always real. */}}
+      {{ with .Params.lastmod }}
+      <span class="mx-1">&middot;</span>
+      <span>Updated <time datetime="{{ . | time.Format "2006-01-02" }}">{{ . | time.Format ":date_medium" }}</time></span>
+      {{ end }}
       {{ $single_author := or .Params.Author site.Params.name }}
       <!---->
       {{ if $single_author }}
