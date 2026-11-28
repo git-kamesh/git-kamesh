@@ -40,11 +40,11 @@ I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stac
 ![](https://img.shields.io/badge/Webpack-000?style=for-the-badge&logo=webpack&logoColor=white)
 
 ## My Recent Blog posts ✍️
-- [kReact: Building your own React & Virtual DOM](https://kamesh-dev.medium.com/kreact-building-your-own-react-virtual-dom-b0376cbbd3c)
-- [Creating User-Centric Products: A Guide to Product Development and Marketing](https://kamesh.work/posts/user-centric-products/)
-- [WebPack Loader vs Plugin](https://kamesh.work/posts/webpack-plugin-vs-loader/)
-- [The Pitfalls of Blindly Following Hierarchy Trends in Startups](https://kamesh.work/posts/pitfalls-of-hierarchy-in-startup/)
-- [Controlling The Ureg to Quit](https://kamesh.work/posts/controlling-urge-to-quit/)
+- [The Hardest Part Is Not the Waiting](https://kamesh.work/posts/the-hardest-part-is-not-the-waiting/)
+- [A Great Builder Imagines the People, Not Just the Product](https://kamesh.work/posts/a-great-builder-imagines-the-people/)
+- [If I Could Go Back to College Today](https://kamesh.work/posts/if-i-could-go-back-to-college/)
+- [Why Most of Us Start Companies](https://kamesh.work/posts/why-most-of-us-start-companies/)
+- [The Four Problems I Want to Solve Without Venture Capital](https://kamesh.work/posts/the-four-problems-i-want-to-solve-without-vc/)
 
 
 ## Most used langauges
