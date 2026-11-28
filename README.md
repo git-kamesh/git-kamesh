@@ -1,4 +1,4 @@
-I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stack web developer. I love building full-stack web applications and mobile apps. I have proved my superiority in frontend technologies. I love to share my resources and expertise with the dev community. Open to all DMs
+I'm kamesh, a 29-year-old with an intention to enhance as a successful full-stack web developer. I love building full-stack web applications and mobile apps. I have proved my superiority in frontend technologies. I love to share my resources and expertise with the dev community. Open to all DMs
 
 - 🔭 I’m currently working as a frontend engineer at [Andromeda Security](https://www.linkedin.com/in/kameshsethupathi/)
 - 🌱 I’m currently learning Product Management, Marketing, and Designing
