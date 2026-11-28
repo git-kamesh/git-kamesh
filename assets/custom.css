@@ -891,10 +891,6 @@ article nav a {
 
 /* ======================= Time, food, and life on the page ======================= */
 
-/* Nightcap, worn between 22:00 and 06:00. */
-.creature .cr-cap { display: none; }
-.creature.is-night .cr-cap { display: inline; }
-
 /* Food drops in beside it (see the eat action in partials/creature.html). */
 .creature .cr-food {
   position: absolute;
