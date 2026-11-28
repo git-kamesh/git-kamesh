@@ -598,3 +598,36 @@ article nav a {
     transition: none;
   }
 }
+
+/* ---------- Inline code and text highlight (article body) ---------- */
+
+/* The theme wraps inline code in backtick glyphs. Drop them: the background marks the code. */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+.prose code:not(pre code) {
+  background: rgb(0 0 0 / 0.06);
+  padding: 0.12em 0.4em;
+  border-radius: 0.35em;
+  font-size: 0.9em;
+}
+
+html.dark .prose code:not(pre code) {
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* Highlighter: write <mark>text</mark> in a post. A marker-style band behind the words. */
+.prose mark {
+  background: linear-gradient(transparent 55%, #fde68a 55%);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+}
+
+/* Dark mode: solid yellow block with dark text, so the words stay readable. */
+html.dark .prose mark {
+  background: #facc15;
+  color: #111;
+}
