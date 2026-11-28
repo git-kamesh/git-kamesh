@@ -14,7 +14,6 @@
 {{/*  Code  */}}
 {{ $url := printf "https://hugocodex.org/add-ons/share-buttons/"  | absLangURL }}
 {{ $textBody := print .Title "\n\n" (.Summary | truncate 200) "\n\n" $url "\n" }}
-{{ $encodedSummary := strings.TrimPrefix "=" (querify "" (.Summary | truncate 200))  }}
 <nav class="sharebuttons" style="margin-top: 60px;">
     <span class="font-medium">Share on :</span>
     <ul>
