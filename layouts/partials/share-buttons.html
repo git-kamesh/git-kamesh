@@ -7,9 +7,9 @@
 {{ $title := .Title }}
 <nav class="share" aria-label="Share this post">
   <span class="share-label">Share</span>
-  <a class="share-link" href="https://twitter.com/intent/tweet?text={{ $title | urlquery }}&url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">X</a>
-  <a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-  <a class="share-link" href="https://www.facebook.com/sharer/sharer.php?u={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">Facebook</a>
-  <a class="share-link" href="https://wa.me/?text={{ print $title " " $url | urlquery }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  <a class="share-link" href="mailto:?subject={{ $title | urlquery }}&body={{ $url | urlquery }}">Email</a>
+  <a class="share-link" data-track-share="x" href="https://twitter.com/intent/tweet?text={{ $title | urlquery }}&url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">X</a>
+  <a class="share-link" data-track-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a class="share-link" data-track-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+  <a class="share-link" data-track-share="whatsapp" href="https://wa.me/?text={{ print $title " " $url | urlquery }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="share-link" data-track-share="email" href="mailto:?subject={{ $title | urlquery }}&body={{ $url | urlquery }}">Email</a>
 </nav>
