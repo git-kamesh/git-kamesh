@@ -1,57 +1,88 @@
 {{/*
   Bloop, a tiny bubble creature that lives in the bottom-right corner of every page.
-  Idle: bounces, blinks, waves and blows bubbles. Eyes follow the pointer.
-  Click or press Enter: it hops and throws hearts. After 25s without pointer
-  movement it falls asleep. Styles live in assets/custom.css ("Bubble creature").
+  Pops up when the page loads, breathes, blinks, looks around, waves, dances, flies,
+  peeks and strolls along the bottom edge. Eyes follow the pointer. Hover: it bounces
+  happily. Click: anticipation, jump, hearts (click fast for a spin, faster for dizzy).
+  Falls asleep after 25s without pointer movement. Styles live in assets/custom.css
+  ("Bubble creature"), which also explains the animation layers.
 */}}
-<button type="button" class="creature" aria-label="Bloop, the bubble creature. Click to say hi">
-  <span class="creature-hearts" aria-hidden="true">
-    <span>&#10084;</span><span>&#10084;</span><span>&#10084;</span>
-  </span>
+<button type="button" class="creature is-arrive" aria-label="Bloop, the bubble creature. Click to say hi">
+  <span class="cr-fx" aria-hidden="true"></span>
+  <span class="cr-say" aria-hidden="true"></span>
   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
     <defs>
-      <radialGradient id="cr-body" cx="0.35" cy="0.3" r="0.85">
-        <stop offset="0" stop-color="#c7d8ff"/>
+      <radialGradient id="cr-body" cx="0.35" cy="0.28" r="0.9">
+        <stop offset="0" stop-color="#d4e0ff"/>
         <stop offset="0.5" stop-color="#7f9dff"/>
         <stop offset="1" stop-color="#5e6ad2"/>
       </radialGradient>
+      <radialGradient id="cr-shade" cx="0.5" cy="0.4" r="0.6">
+        <stop offset="0.7" stop-color="#2a2f8f" stop-opacity="0"/>
+        <stop offset="1" stop-color="#2a2f8f" stop-opacity="0.28"/>
+      </radialGradient>
+      <clipPath id="cr-mouth-clip"><path d="M42 62.5q8 13 16 0z"/></clipPath>
     </defs>
+
+    <ellipse class="cr-shadow" cx="50" cy="95" rx="28" ry="4.5"/>
 
     <path class="cr-love" d="M50 4c-1.6-3.2-6.4-3.6-8 0-1.6 3.2 1 6 8 11 7-5 9.6-7.8 8-11-1.6-3.6-6.4-3.2-8 0z" fill="#ff5e8a"/>
     <circle class="cr-bub cr-bub-1" cx="84" cy="14" r="4"/>
     <circle class="cr-bub cr-bub-2" cx="12" cy="20" r="2.6"/>
-
-    <g class="cr-body">
-      <g class="cr-wings">
-        <path class="cr-wing cr-wing-l" d="M36 46Q10 30 14 10Q32 16 38 38Z" fill="#fff" fill-opacity="0.85" stroke="#5e6ad2" stroke-width="1.5"/>
-        <path class="cr-wing cr-wing-r" d="M64 46Q90 30 86 10Q68 16 62 38Z" fill="#fff" fill-opacity="0.85" stroke="#5e6ad2" stroke-width="1.5"/>
-      </g>
-      <g class="cr-feet">
-        <ellipse cx="38" cy="90" rx="8" ry="4.5"/>
-        <ellipse cx="62" cy="90" rx="8" ry="4.5"/>
-      </g>
-      <path class="cr-arm cr-arm-l" d="M17 58q-9 3-9 10" fill="none" stroke="#5e6ad2" stroke-width="5" stroke-linecap="round"/>
-      <path class="cr-arm cr-arm-r" d="M83 58q9 3 9 10" fill="none" stroke="#5e6ad2" stroke-width="5" stroke-linecap="round"/>
-
-      <circle cx="50" cy="54" r="34" fill="url(#cr-body)"/>
-      <ellipse cx="34" cy="32" rx="8" ry="4.5" fill="#fff" opacity="0.5" transform="rotate(-25 34 32)"/>
-
-      <g class="cr-eye">
-        <circle cx="38" cy="50" r="7" fill="#fff"/>
-        <circle class="cr-pupil" cx="38" cy="51" r="3.6" fill="#1b1f3a"/>
-      </g>
-      <g class="cr-eye">
-        <circle cx="62" cy="50" r="7" fill="#fff"/>
-        <circle class="cr-pupil" cx="62" cy="51" r="3.6" fill="#1b1f3a"/>
-      </g>
-
-      <ellipse class="cr-cheek" cx="29" cy="63" rx="4.5" ry="2.8" fill="#ff8fb1" opacity="0.6"/>
-      <ellipse class="cr-cheek" cx="71" cy="63" rx="4.5" ry="2.8" fill="#ff8fb1" opacity="0.6"/>
-      <path class="cr-mouth" d="M44 65q6 6 12 0" fill="none" stroke="#1b1f3a" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
-
     <text class="cr-z" x="80" y="30" font-size="11" font-weight="700" fill="currentColor">z</text>
     <text class="cr-z cr-z-2" x="86" y="20" font-size="8" font-weight="700" fill="currentColor">z</text>
+
+    <g class="cr-lean"><g class="cr-travel"><g class="cr-hop"><g class="cr-body">
+      <g class="cr-wings">
+        <path class="cr-wing cr-wing-l" d="M36 46Q10 30 14 10Q32 16 38 38Z" fill="#fff" fill-opacity="0.9" stroke="#5e6ad2" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="cr-wing cr-wing-r" d="M64 46Q90 30 86 10Q68 16 62 38Z" fill="#fff" fill-opacity="0.9" stroke="#5e6ad2" stroke-width="1.5" stroke-linejoin="round"/>
+      </g>
+      <ellipse class="cr-foot cr-foot-l" cx="38" cy="90" rx="8" ry="4.5"/>
+      <ellipse class="cr-foot cr-foot-r" cx="62" cy="90" rx="8" ry="4.5"/>
+      <path class="cr-arm cr-arm-l" d="M18 58q-12 2-12 12"/>
+      <path class="cr-arm cr-arm-r" d="M82 58q12 2 12 12"/>
+
+      <circle cx="50" cy="54" r="34" fill="url(#cr-body)"/>
+      <circle cx="50" cy="54" r="34" fill="url(#cr-shade)"/>
+      <ellipse cx="34" cy="32" rx="8" ry="4.5" fill="#fff" opacity="0.55" transform="rotate(-25 34 32)"/>
+
+      <g class="cr-face">
+        <g class="cr-eye">
+          <g class="cr-eye-open">
+            <circle cx="38" cy="50" r="7" fill="#fff"/>
+            <g class="cr-pupil">
+              <circle cx="38" cy="51" r="3.9" fill="#1b1f3a"/>
+              <circle class="cr-spark" cx="36.7" cy="49.5" r="1.4"/>
+              <circle class="cr-spark" cx="39.6" cy="52.6" r="0.7" opacity="0.7"/>
+            </g>
+          </g>
+          <path class="cr-lid cr-lid-sleep" d="M31.5 51q6.5 6 13 0"/>
+          <path class="cr-lid cr-lid-happy" d="M31.5 53q6.5-9 13 0"/>
+        </g>
+        <g class="cr-eye">
+          <g class="cr-eye-open">
+            <circle cx="62" cy="50" r="7" fill="#fff"/>
+            <g class="cr-pupil">
+              <circle cx="62" cy="51" r="3.9" fill="#1b1f3a"/>
+              <circle class="cr-spark" cx="60.7" cy="49.5" r="1.4"/>
+              <circle class="cr-spark" cx="63.6" cy="52.6" r="0.7" opacity="0.7"/>
+            </g>
+          </g>
+          <path class="cr-lid cr-lid-sleep" d="M55.5 51q6.5 6 13 0"/>
+          <path class="cr-lid cr-lid-happy" d="M55.5 53q6.5-9 13 0"/>
+        </g>
+
+        <ellipse class="cr-cheek" cx="28" cy="63" rx="4.6" ry="2.9"/>
+        <ellipse class="cr-cheek" cx="72" cy="63" rx="4.6" ry="2.9"/>
+
+        <path class="cr-m cr-m-smile" d="M43.5 64q6.5 6.5 13 0" fill="none" stroke="#1b1f3a" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="cr-m cr-m-open">
+          <path d="M42 62.5q8 13 16 0z" fill="#1b1f3a" stroke="#1b1f3a" stroke-width="1.6" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="68.4" rx="4.4" ry="2.4" fill="#ff8fb1" clip-path="url(#cr-mouth-clip)"/>
+        </g>
+        <ellipse class="cr-m cr-m-o" cx="50" cy="66" rx="3" ry="3.6" fill="#1b1f3a"/>
+        <path class="cr-m cr-m-wob" d="M43.5 66q2.2-3 4.3 0t4.3 0t4.3 0" fill="none" stroke="#1b1f3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g></g></g></g>
   </svg>
 </button>
 
@@ -59,226 +90,328 @@
   (function () {
     var root = document.querySelector('.creature');
     if (!root) return;
-    var sleepTimer;
-    var happyTimer;
 
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fx = root.querySelector('.cr-fx');
+    var say = root.querySelector('.cr-say');
+    var T = {};            // named timers
+    var seq = [];          // timers of the running scripted action
+    var busy = null;       // name of the running action, if any
+    var endAct = null;     // ends it cleanly
+    var X = 0;             // horizontal offset from home, in px (0 = home, negative = left)
+    var walking = false;
+    var walkRaf = 0;
+    var hovering = false;
+    var latest = null;
+    var queued = false;
+    var last = null;      // previous pointer sample, for speed
+    var stamps = { heart: 0, startle: 0, click: 0 };
+    var combo = 0;
+
+    var HEARTS = ['❤'];
+    var MIX = ['❤', '❤', '✦'];
+    var LINES = ['boop!', 'hehe', 'that tickles', 'hello, reader', 'again, again!', 'you found me'];
+    var SPINS = ['wheee!', 'weeee!', 'faster!'];
+
+    function later(k, fn, ms) { clearTimeout(T[k]); T[k] = setTimeout(fn, ms); }
+    function has(c) { return root.classList.contains(c); }
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function setVar(n, v) { root.style.setProperty(n, v); }
+
+    // Add a class for a while. "restart" replays a CSS animation that is already running.
+    function pulse(cls, ms, restart) {
+      if (restart && has(cls)) { root.classList.remove(cls); void root.offsetWidth; }
+      root.classList.add(cls);
+      later('c-' + cls, function () { root.classList.remove(cls); }, ms);
+    }
+
+    function look(x, y) { setVar('--px', x.toFixed(2) + 'px'); setVar('--py', y.toFixed(2) + 'px'); }
+    function face(x, y) { setVar('--fx', x.toFixed(2) + 'px'); setVar('--fy', y.toFixed(2) + 'px'); }
+    function relax() { look(0, 0); face(0, 0); setVar('--lean', '0deg'); root.classList.remove('is-curious'); }
+
+    // ----- Floating hearts and sparkles -----
+    function burst(n, set) {
+      if (reduce) return;
+      set = set || HEARTS;
+      for (var i = 0; i < n && fx.children.length < 24; i++) {
+        var ch = pick(set);
+        var s = document.createElement('span');
+        s.className = 'cr-ico' + (ch === '✦' ? ' is-spark' : '');
+        s.textContent = ch;
+        s.style.left = rand(30, 70).toFixed(1) + '%';
+        s.style.animationDelay = (i * 80) + 'ms';
+        s.style.setProperty('--dx', rand(-34, 34).toFixed(1) + 'px');
+        s.style.setProperty('--dy', rand(-72, -44).toFixed(1) + 'px');
+        s.style.setProperty('--rot', rand(-25, 25).toFixed(0) + 'deg');
+        fx.appendChild(s);
+        (function (el) { setTimeout(function () { el.remove(); }, 1700); })(s);
+      }
+    }
+    function heart() {
+      var now = performance.now();
+      if (now - stamps.heart < 6000) return;
+      stamps.heart = now;
+      burst(1);
+    }
+
+    // ----- Speech bubble -----
+    function speak(text, ms) {
+      say.textContent = text;
+      var r = root.getBoundingClientRect();
+      var left = r.left + r.width / 2 - say.offsetWidth / 2;
+      var shift = clamp(0, 8 - left, window.innerWidth - 8 - (left + say.offsetWidth));
+      setVar('--sx', shift.toFixed(0) + 'px');
+      root.classList.add('is-saying');
+      later('say', function () { root.classList.remove('is-saying'); }, ms || 1900);
+    }
+
+    // ----- Blinking: irregular, sometimes twice -----
+    function blinkLoop() {
+      later('blink', function () {
+        if (!has('is-sleepy') && !has('is-yawn')) {
+          pulse('is-blink', 130, true);
+          if (Math.random() < 0.2) later('blink2', function () { pulse('is-blink', 130, true); }, 260);
+        }
+        blinkLoop();
+      }, rand(2200, 5800));
+    }
+
+    // ----- Sleep: yawn, doze off; wake with a stretch -----
+    function arm() { later('sleep', drowsy, 25000); }
+    function drowsy() {
+      if (busy || hovering || walking) { later('sleep', drowsy, 4000); return; }
+      pulse('is-yawn', 1500, true);
+      later('doze', function () { root.classList.add('is-sleepy'); relax(); }, 1300);
+    }
     function wake() {
-      root.classList.remove('is-sleepy');
-      clearTimeout(sleepTimer);
-      sleepTimer = setTimeout(function () { root.classList.add('is-sleepy'); }, 25000);
+      var was = has('is-sleepy') || has('is-yawn');
+      clearTimeout(T.doze);
+      root.classList.remove('is-sleepy', 'is-yawn');
+      if (was) pulse('is-stretch', 900, true);
+      arm();
     }
 
     // ----- Reacting to the pointer -----
-    // Far: eyes follow. Near: lean in, then dodge when very close.
-    // A fast swipe close by startles it. Hovering it gets an excited wiggle.
-    // A cursor resting nearby for a while gets a heart.
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var lastPt = null;
-    var latest = null;
-    var frameQueued = false;
-    var dodge = { x: 0, y: 0 };
-    var startleT, waryT, excitedT, restT, stillT;
-
-    function setDodge(x, y, max) {
-      var r = root.getBoundingClientRect();
-      var baseLeft = r.left - dodge.x;
-      var baseTop = r.top - dodge.y;
-      var w = r.width;
-      var h = r.height;
-      var mag = Math.hypot(x, y);
-      var cap = max || 48;
-      if (mag > cap) { x = x / mag * cap; y = y / mag * cap; }
-      x = Math.max(8 - baseLeft, Math.min(window.innerWidth - 8 - (baseLeft + w), x));
-      y = Math.max(8 - baseTop, Math.min(window.innerHeight - 8 - (baseTop + h), y));
-      dodge = { x: x, y: y };
-      root.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
-    }
-
-    function startle() {
-      root.classList.add('is-startled');
-      clearTimeout(startleT);
-      startleT = setTimeout(function () { root.classList.remove('is-startled'); }, 600);
-    }
-
-    var lastVx = 0;
-
-    // The pointer has stopped: go back home and settle.
-    function stopMoving() {
-      root.classList.remove('is-moving', 'is-following');
-      root.style.rotate = '0deg';
-      setDodge(0, 0);
-    }
-
     function react() {
-      frameQueued = false;
+      queued = false;
       var e = latest;
       if (!e) return;
-      var now = performance.now();
+      wake();
+      if (walking || busy === 'look' || busy === 'peek') return;
+
       var r = root.getBoundingClientRect();
       var dx = e.clientX - (r.left + r.width / 2);
-      var dy = e.clientY - (r.top + r.height / 2);
+      var dy = e.clientY - (r.top + r.height * 0.45);
       var d = Math.hypot(dx, dy) || 1;
+      var now = performance.now();
+      var speed = last ? Math.hypot(e.clientX - last.x, e.clientY - last.y) / Math.max(0.008, (now - last.t) / 1000) : 0;
+      last = { x: e.clientX, y: e.clientY, t: now };
 
-      var speed = 0;
-      lastVx = 0;
-      if (lastPt) {
-        var dt = Math.max(0.008, (now - lastPt.t) / 1000);
-        speed = Math.hypot(e.clientX - lastPt.x, e.clientY - lastPt.y) / dt;
-        lastVx = (e.clientX - lastPt.x) / dt;
+      // Eyes and face turn toward the pointer; right on top of it they settle back to centre.
+      var k = Math.min(1, d / 150);
+      look(dx / d * 2.4 * k, dy / d * 2 * k);
+      face(dx / d * 1.8 * k, dy / d * 1.2 * k);
+      if (reduce) return;
+
+      var near = d < 240 && !busy;
+      root.classList.toggle('is-curious', near);
+      setVar('--lean', (near && !hovering ? clamp(dx / d * 5, -5, 5) : 0).toFixed(1) + 'deg');
+
+      // A fast swipe close by startles it.
+      if (near && speed > 1600 && d < 190 && now - stamps.startle > 2500 && !has('is-sleepy')) {
+        stamps.startle = now;
+        pulse('is-startled', 500, true);
       }
-      lastPt = { x: e.clientX, y: e.clientY, t: now };
-
-      // Eyes always look toward the pointer, unless it is dodging.
-      var k = Math.min(1, d / 220);
-      root.style.setProperty('--px', (dx / d * 2.2 * k).toFixed(2) + 'px');
-      root.style.setProperty('--py', (dy / d * 2.2 * k).toFixed(2) + 'px');
-
-      if (reduce || root.classList.contains('is-passing')) return;
-
-      clearTimeout(restT);
-
-      // Moving pointer, not right on top of it: bob, lean into the motion, and
-      // follow its horizontal position along the bottom edge.
-      if (speed > 120 && d >= 110) {
-        var vx = lastVx;
-        root.classList.add('is-moving', 'is-following');
-        root.classList.remove('is-wary', 'is-curious');
-        root.style.rotate = Math.max(-12, Math.min(12, vx / 60)).toFixed(1) + 'deg';
-        setDodge(Math.max(-160, Math.min(160, dx)) * 0.6, 0, 160);
-        clearTimeout(stillT);
-        stillT = setTimeout(stopMoving, 450);
-        return;
-      }
-      if (d < 110) {
-        // Very close: look away, blush, and step back to make room.
-        if (speed > 900) startle();
-        root.classList.add('is-wary');
-        root.classList.remove('is-curious');
-        root.style.rotate = '0deg';
-        var push = (110 - d) * 0.8;
-        setDodge(-dx / d * push, -dy / d * push);
-      } else {
-        root.classList.remove('is-wary');
-        if (d < 280) {
-          // Nearby: lean toward the cursor, curious.
-          root.classList.add('is-curious');
-          root.style.rotate = Math.max(-10, Math.min(10, dx / d * 10)).toFixed(1) + 'deg';
-          setDodge(0, 0);
-          restT = setTimeout(function () {
-            // Resting nearby for a while: it notices you.
-            if (!root.classList.contains('is-passing')) pour();
-          }, 2500);
-        } else {
-          root.classList.remove('is-curious');
-          root.style.rotate = '0deg';
-          setDodge(0, 0);
-        }
-      }
+      // A cursor resting nearby gets noticed with a heart.
+      clearTimeout(T.rest);
+      if (near && !hovering) T.rest = setTimeout(function () { if (!busy) heart(); }, 2600);
     }
 
     document.addEventListener('pointermove', function (e) {
-      wake();
       latest = e;
-      if (!frameQueued) {
-        frameQueued = true;
-        requestAnimationFrame(react);
-      }
+      if (!queued) { queued = true; requestAnimationFrame(react); }
     }, { passive: true });
 
-    // Hovering it directly: a little excited wiggle and a heart.
-    root.addEventListener('pointerenter', function () {
-      if (reduce || root.classList.contains('is-passing')) return;
-      root.classList.add('is-excited');
-      clearTimeout(excitedT);
-      excitedT = setTimeout(function () { root.classList.remove('is-excited'); }, 1000);
-      pour();
+    document.documentElement.addEventListener('mouseleave', function () {
+      clearTimeout(T.rest);
+      if (!walking && !busy) relax();
     });
 
-    root.addEventListener('click', function () {
+    root.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      hovering = true;
       wake();
-      root.classList.remove('is-happy');
-      void root.offsetWidth; // restart the hop + hearts animation
-      root.classList.add('is-happy');
-      clearTimeout(happyTimer);
-      happyTimer = setTimeout(function () { root.classList.remove('is-happy'); }, 1400);
+      if (walking) cancelAct();
+      root.classList.add('is-hover');
+      heart();
+    });
+    root.addEventListener('pointerleave', function () {
+      hovering = false;
+      root.classList.remove('is-hover');
     });
 
-    // Random little actions: dance, fly, pour love, walk, peek, shy.
-    var durations = { dance: 2400, fly: 3600, love: 3000, peek: 2600, shy: 2200 };
-    var walkD = 0; // how far the creature has walked from its home corner, in px
-    var WALK_SPEED = 70; // px per second, slow enough not to distract
-    var names = Object.keys(durations).concat(['walk']);
-    var pourTimer;
-    var heartsBox = root.querySelector('.creature-hearts');
+    // ----- Click -----
+    var greeted = false;
+    function boop() {
+      var now = performance.now();
+      wake();
+      combo = now - stamps.click < 900 ? combo + 1 : 1;
+      stamps.click = now;
 
-    function pour() {
-      var h = document.createElement('span');
-      h.className = 'cr-pour';
-      h.textContent = '\u2764';
-      h.style.left = (35 + Math.random() * 30).toFixed(1) + '%';
-      h.style.setProperty('--dx', ((Math.random() - 0.5) * 40).toFixed(1) + 'px');
-      heartsBox.appendChild(h);
-      setTimeout(function () { h.remove(); }, 1400);
-    }
+      // Mid-flight or mid-peek: don't snap it home, just acknowledge.
+      if (busy === 'fly' || busy === 'peek') { burst(3, MIX); return; }
 
-    // Walk from one end of the screen to the other, along the bottom edge.
-    // The creature is click-through while it walks, so the page underneath stays usable.
-    function crossScreen(done) {
-      var base = parseFloat(getComputedStyle(root).right) || 20;
-      var maxD = Math.max(0, window.innerWidth - root.offsetWidth - base * 2 - 8);
-      var target = walkD < maxD / 2 ? maxD : 0;
-      var svg = root.querySelector('svg');
-      svg.style.transform = 'scaleX(' + (target > walkD ? 1 : -1) + ')';
-      root.classList.add('is-passing');
-      var last = null;
-      function step(ts) {
-        if (last === null) last = ts;
-        var dt = (ts - last) / 1000;
-        last = ts;
-        var diff = target - walkD;
-        walkD += Math.sign(diff) * Math.min(Math.abs(diff), WALK_SPEED * dt);
-        root.style.right = (base + walkD) + 'px';
-        if (Math.abs(target - walkD) > 0.5) {
-          requestAnimationFrame(step);
-        } else {
-          walkD = target;
-          root.style.right = (base + walkD) + 'px';
-          done();
-        }
-      }
-      requestAnimationFrame(step);
-    }
+      cancelAct();
+      root.classList.remove('is-boop', 'is-spin', 'is-dizzy');
+      void root.offsetWidth;
 
-    function startAct(name) {
-      if (root.classList.contains('is-sleepy') || root.classList.contains('is-happy') || root.classList.contains('is-busy')) return;
-      root.classList.add('is-busy', 'is-' + name);
-      if (name === 'walk') {
-        crossScreen(function () {
-          root.classList.remove('is-busy', 'is-walk', 'is-passing');
-        });
+      if (combo >= 7) {
+        combo = 0;
+        root.classList.remove('is-happy');
+        pulse('is-dizzy', 2200, true);
+        speak('whoa... dizzy', 2200);
         return;
       }
-      if (name === 'love') {
-        pour();
-        pourTimer = setInterval(pour, 260);
+      pulse('is-happy', 1100, true);
+      pulse('is-boop', 1000, true);
+      if (combo >= 3) {
+        pulse('is-spin', 1000, true);
+        burst(6, MIX);
+        speak(pick(SPINS), 1200);
+      } else {
+        burst(3, MIX);
+        if (!greeted) { greeted = true; speak('hi!', 1500); }
+        else if (Math.random() < 0.5) speak(pick(LINES), 1400);
       }
-      setTimeout(function () {
+    }
+    root.addEventListener('click', boop);
+
+    // ----- Walking along the bottom edge -----
+    function bounds() {
+      var m = parseFloat(getComputedStyle(root).right) || 20;
+      return -Math.max(0, window.innerWidth - root.offsetWidth - m * 2);
+    }
+    function setX(v) {
+      X = v;
+      root.style.transform = 'translate3d(' + v.toFixed(2) + 'px,0,0)';
+    }
+    function haltWalk() {
+      walking = false;
+      cancelAnimationFrame(walkRaf);
+      root.classList.remove('is-walk');
+      relax();
+    }
+    function walkTo(target, done) {
+      var sgn = target < X ? -1 : 1;
+      walking = true;
+      root.classList.add('is-walk');
+      setVar('--lean', (sgn * 5) + 'deg');
+      look(sgn * 2.4, 0.4);
+      face(sgn * 2.6, 0);
+      var v = 0;
+      var lastTs = null;
+      var ACC = 220;
+      function step(ts) {
+        if (!walking) return;
+        if (lastTs === null) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        var rem = Math.abs(target - X);
+        if (rem < 0.6) { setX(target); haltWalk(); done(); return; }
+        // Ease in, cruise, ease out.
+        v = rem < v * v / (2 * ACC) ? Math.max(28, v - ACC * dt) : Math.min(90, v + ACC * dt);
+        setX(X + sgn * Math.min(rem, v * dt));
+        walkRaf = requestAnimationFrame(step);
+      }
+      walkRaf = requestAnimationFrame(step);
+    }
+    function walkSomewhere(done) {
+      var min = bounds();
+      if (min > -80) { done(); return; }
+      var dist = rand(140, 420) * (Math.random() < 0.5 ? -1 : 1);
+      var t = X + dist;
+      if (t < min || t > 0) t = X - dist;
+      t = clamp(t, min, 0);
+      if (Math.abs(t - X) < 60) t = X > min / 2 ? min : 0;
+      walkTo(t, done);
+    }
+    window.addEventListener('resize', function () { setX(clamp(X, bounds(), 0)); });
+
+    // ----- Little actions, picked at random while idle -----
+    var ACTS = { wave: 1900, dance: 2500, fly: 3800, love: 3200, peek: 3400, shy: 1700, look: 2800 };
+    var ORDER = ['look', 'look', 'walk', 'walk', 'wave', 'wave', 'dance', 'fly', 'love', 'peek', 'shy'];
+    var lastAct = '';
+
+    function at(ms, fn) { seq.push(setTimeout(fn, ms)); }
+    function cancelAct() { if (endAct) endAct(); }
+
+    function startAct(name) {
+      if (busy || hovering || reduce) return false;
+      if (has('is-sleepy') || has('is-yawn') || has('is-happy') || has('is-arrive')) return false;
+      busy = name;
+      root.classList.add('is-busy', 'is-' + name);
+      var over = false;
+      endAct = function () {
+        if (over) return;
+        over = true;
+        seq.forEach(clearTimeout); seq = [];
+        clearInterval(T.pour);
+        clearTimeout(T.act);
+        if (name === 'walk') haltWalk();
+        if (name === 'look' || name === 'peek') relax();
         root.classList.remove('is-busy', 'is-' + name);
-        if (name === 'love') clearInterval(pourTimer);
-      }, durations[name]);
+        busy = null;
+        endAct = null;
+      };
+
+      if (name === 'walk') { walkSomewhere(endAct); return true; }
+      if (name === 'love') {
+        burst(1);
+        T.pour = setInterval(function () { burst(1); }, 300);
+      }
+      if (name === 'fly') setVar('--fd', X > bounds() / 2 ? -1 : 1);
+      if (name === 'look') {
+        look(-2.4, 0.4); face(-1.6, 0);
+        at(800, function () { look(2.4, -0.6); face(1.6, 0); });
+        at(1650, function () { look(0.4, -2.2); face(0, -1); });
+        at(2300, function () { look(0, 0); face(0, 0); });
+      }
+      if (name === 'peek') {
+        look(0, -2);
+        at(1500, function () { look(-2.4, 0); });
+        at(1900, function () { look(2.4, 0); });
+        at(2300, function () { look(0, 0); });
+      }
+      T.act = setTimeout(endAct, ACTS[name]);
+      return true;
     }
 
     function schedule() {
-      setTimeout(function () {
-        startAct(names[Math.floor(Math.random() * names.length)]);
+      later('sched', function () {
+        if (!document.hidden && !has('is-sleepy')) {
+          var n, tries = 0;
+          do { n = pick(ORDER); } while (n === lastAct && tries++ < 6);
+          if (startAct(n)) lastAct = n;
+        }
         schedule();
-      }, 7000 + Math.random() * 6000);
-    }
-    if (!reduce) {
-      schedule();
-      setTimeout(function () { startAct('walk'); }, 4000);
+      }, rand(5500, 10000));
     }
 
-    wake();
+    // ----- Boot: entrance, greeting, then life -----
+    function arrive() {
+      root.classList.remove('is-arrive');
+      if (!reduce) {
+        startAct('wave');
+        var seen = false;
+        try { seen = sessionStorage.getItem('cr-hi') === '1'; sessionStorage.setItem('cr-hi', '1'); } catch (e) {}
+        if (!seen) { greeted = true; speak('hi!', 1800); }
+      }
+    }
+    setTimeout(arrive, reduce ? 0 : 1900);
+    blinkLoop();
+    arm();
+    if (!reduce) schedule();
   })();
 </script>
