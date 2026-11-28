@@ -5,6 +5,21 @@
   <header class="mb-16">
     <h1 class="!my-0 pb-2.5">{{ .Title }}</h1>
 
+    {{/* Tags sit right under the title. */}}
+    {{ if .Params.tags }}
+    <ul class="post-tags">
+      {{ range .Params.tags }}
+      <li>
+        <a
+          class="post-tag"
+          href="{{ print (absURL "tags/") (urlize .) }}"
+          >{{ . }}</a
+        >
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+
     {{ if ne .Type "page" }}
     <div class="text-sm antialiased opacity-60">
       {{ if .Date }}
@@ -35,19 +50,6 @@
   {{ partial "share-buttons.html" . }}
 
   {{ partial "random-posts.html" . }}
-
-  <!-- Post Tags -->
-  {{ if .Params.tags }}
-  <footer class="mt-12 flex flex-wrap">
-    {{ range .Params.tags }} {{ $href := print (absURL "tags/") (urlize .) }}
-    <a
-      class="mb-1.5 mr-1.5 rounded-lg bg-black/[3%] px-5 py-1.5 no-underline dark:bg-white/[8%]"
-      href="{{ $href }}"
-      >{{ . }}</a
-    >
-    {{ end }}
-  </footer>
-  {{ end }}
 
   <!-- Post Nav -->
   {{ if not site.Params.disablePostNavigation }}<!---->

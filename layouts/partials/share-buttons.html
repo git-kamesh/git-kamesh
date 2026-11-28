@@ -1,15 +1,117 @@
 {{/*
-  Share row. Overrides themes/paper/layouts/partials/share-buttons.html, which
-  pointed every share link at an unrelated site (hugocodex.org) and put raw
-  HTML into the WhatsApp text. Styles live in assets/custom.css.
+  Share card. Overrides themes/paper/layouts/partials/share-buttons.html, which
+  pointed every share link at an unrelated site (hugocodex.org). Styles live in
+  assets/custom.css under "Share card". data-track-share values feed
+  partials/tracking.html, so keep them stable.
 */}}
 {{ $url := .Permalink }}
 {{ $title := .Title }}
-<nav class="share" aria-label="Share this post">
-  <span class="share-label">Share</span>
-  <a class="share-link" data-track-share="x" href="https://twitter.com/intent/tweet?text={{ $title | urlquery }}&url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">X</a>
-  <a class="share-link" data-track-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-  <a class="share-link" data-track-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">Facebook</a>
-  <a class="share-link" data-track-share="whatsapp" href="https://wa.me/?text={{ print $title " " $url | urlquery }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  <a class="share-link" data-track-share="email" href="mailto:?subject={{ $title | urlquery }}&body={{ $url | urlquery }}">Email</a>
-</nav>
+<section class="share" aria-labelledby="share-title">
+  <div class="share-head">
+    <svg class="share-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="share-art-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#93c5fd"/>
+          <stop offset="1" stop-color="#5e6ad2"/>
+        </linearGradient>
+      </defs>
+      <path class="share-art-trail" d="M4 36c6-1 9-7 13-9s8 2 12-2 5-9 9-11" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 2.5"/>
+      <g class="share-art-plane">
+        <path d="M44 9L5 21.5l13.5 4.2L44 9z" fill="url(#share-art-grad)"/>
+        <path d="M44 9L22.5 25.7 18.5 31.5l-.1-6.1L44 9z" fill="#5e6ad2" opacity="0.85"/>
+      </g>
+    </svg>
+    <div>
+      <h2 id="share-title" class="share-title">Share this post</h2>
+      <p class="share-sub">If it helped, pass it along.</p>
+    </div>
+  </div>
+
+  <ul class="share-grid" role="list">
+    <li>
+      <a class="share-btn" data-track-share="x" href="https://twitter.com/intent/tweet?text={{ $title | urlquery }}&url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l6.2 8.4L4.2 20H6l5.1-5.6L15.3 20H20l-6.6-8.9L19.2 4h-1.8l-4.7 5.2L9 4H4zm2.3 1.2h2.2l10.2 13.6h-2.2L6.3 5.2z"/></svg>
+        <span>X / Twitter</span>
+      </a>
+    </li>
+    <li>
+      <a class="share-btn" data-track-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h18v18H3V3zm2.5 6.5v8h2.6v-8H5.5zm1.3-4.2a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM10 9.5v8h2.6v-4.2c0-1.1.4-1.9 1.5-1.9s1.4.8 1.4 1.9v4.2H18v-4.6c0-2.4-1.3-3.5-3-3.5-1.4 0-2 .8-2.4 1.3V9.5H10z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </li>
+    <li>
+      <a class="share-btn" data-track-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ $url | urlquery }}" target="_blank" rel="noopener noreferrer">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 00-1.56 19.88v-7.02H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.86h-2.34v7.02A10 10 0 0012 2z"/></svg>
+        <span>Facebook</span>
+      </a>
+    </li>
+    <li>
+      <a class="share-btn" data-track-share="whatsapp" href="https://wa.me/?text={{ print $title " " $url | urlquery }}" target="_blank" rel="noopener noreferrer">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 1.8a8.2 8.2 0 11-4.3 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0112 3.8zm-3.2 4.2c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.5 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-2.2-1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.4c-.2-.6-.5-.5-.7-.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </li>
+    <li>
+      <a class="share-btn" data-track-share="telegram" href="https://t.me/share/url?url={{ $url | urlquery }}&text={{ $title | urlquery }}" target="_blank" rel="noopener noreferrer">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 3.6L2.9 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5.1c.3-1.3-.5-1.9-1.5-1.5zM9.3 13.6l9.4-5.9c.5-.3.9-.1.5.2l-7.7 7-.3 3.1-1.9-4.4z"/></svg>
+        <span>Telegram</span>
+      </a>
+    </li>
+    <li>
+      <a class="share-btn" data-track-share="hackernews" href="https://news.ycombinator.com/submitlink?u={{ $url | urlquery }}&t={{ $title | urlquery }}" target="_blank" rel="noopener noreferrer">
+        <svg class="share-icon share-icon--stroke" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7.5l4 5 4-5M12 12.5V17"/></svg>
+        <span>Hacker News</span>
+      </a>
+    </li>
+    <li>
+      <a class="share-btn" data-track-share="email" href="mailto:?subject={{ $title | urlquery }}&body={{ $url | urlquery }}">
+        <svg class="share-icon share-icon--stroke" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Email</span>
+      </a>
+    </li>
+    <li>
+      <button type="button" class="share-btn share-copy" data-share-copy data-url="{{ $url }}" data-track-share="copy_link">
+        <svg class="share-icon share-icon--stroke" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
+        <span class="share-copy-text">Copy link</span>
+      </button>
+    </li>
+  </ul>
+</section>
+
+<script>
+  (function () {
+    var btn = document.querySelector('[data-share-copy]');
+    if (!btn) return;
+    var label = btn.querySelector('.share-copy-text');
+    var original = label.textContent;
+    var timer;
+    function done(msg) {
+      label.textContent = msg;
+      btn.classList.toggle('is-copied', msg === 'Copied!');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        label.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 2000);
+    }
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-url');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { done('Copied!'); }, function () { done('Copy failed'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done(ok ? 'Copied!' : 'Copy failed');
+      }
+    });
+  })();
+</script>
