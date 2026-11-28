@@ -1,0 +1,171 @@
+{{/*
+  Project override of themes/paper/layouts/partials/header.html.
+  Changes: the sprite icon toggle is replaced by an animated light/dark switch,
+  and toggling animates the page colours (see .theme-switching in assets/custom.css).
+*/}}
+<header class="mx-auto flex h-[4.5rem] max-w-3xl px-8 lg:justify-center">
+  <div class="relative mr-auto flex items-center">
+    <a
+      class="-translate-x-[1px] -translate-y-[1px] text-2xl font-semibold"
+      href="{{ `` | absURL }}"
+      >{{ site.Title }}</a
+    >
+    <button
+      type="button"
+      class="theme-switch btn-dark"
+      role="switch"
+      aria-checked="false"
+      aria-label="Dark mode"
+    >
+      <span class="theme-switch-track" aria-hidden="true">
+        <span class="theme-switch-knob">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
+      </span>
+    </button>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 -mr-8 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  {{ $bg_color := $.Scratch.Get "bg_color" }}<!---->
+
+  <script>
+    // base
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    // mobile menu
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    // dark theme
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const btnDark = document.querySelector('.theme-switch');
+    const lightBg = '{{ $bg_color }}'.replace(/"/g, '');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // The swap is instant: transitions are off for this frame so colours do not
+    // fade while the new theme is captured for the reveal.
+    const setDark = (isDark) => {
+      htmlClass.add('theme-instant');
+      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      btnDark.setAttribute('aria-checked', String(isDark));
+      localStorage.setItem('dark', isDark);
+      void document.body.offsetHeight; // flush styles while transitions are off
+      htmlClass.remove('theme-instant');
+    };
+
+    // Radial reveal (View Transitions API). The browser captures the page before
+    // and after the theme change; the new page is then clipped to a circle that
+    // grows out of the switch, so the circle shows the switched theme.
+    // Browsers without the API switch instantly.
+    const revealFromSwitch = (isDark) => {
+      if (!document.startViewTransition) {
+        setDark(isDark);
+        return;
+      }
+      const rect = btnDark.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      // The switch's own motion must be final when it is captured.
+      htmlClass.add('theme-vt');
+      const transition = document.startViewTransition(() => setDark(isDark));
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${radius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 800,
+              easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        })
+        .catch(() => {});
+      transition.finished.then(() => htmlClass.remove('theme-vt'));
+    };
+
+    // init (no animation on first paint)
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    // listen system (instant; the switch is not the origin of an OS change)
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    // manual switch
+    btnDark.addEventListener('click', () => {
+      const isDark = !htmlClass.contains('dark');
+      if (reduceMotion.matches) {
+        setDark(isDark);
+      } else {
+        revealFromSwitch(isDark);
+      }
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full select-none flex-col justify-center pb-16 duration-200 dark:bg-black lg:static lg:h-auto lg:flex-row lg:!bg-transparent lg:pb-0 lg:transition-none"
+  >
+    {{ $url := .RelPermalink }}<!---->
+    {{ with site.Menus.main }}
+    <nav class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-6">
+      {{ range . }}
+      <a
+        class="block text-center text-2xl leading-[5rem] lg:text-base lg:font-normal"
+        href="{{ .URL }}"
+        >{{ .Name }}</a
+      >
+      {{ end }}
+    </nav>
+    {{ end }}<!---->
+
+    {{ with $.Scratch.Get "social_list" }}
+    <nav
+      class="mt-12 flex justify-center space-x-10 dark:invert lg:ml-12 lg:mt-0 lg:items-center lg:space-x-6"
+    >
+      {{ range . }}<!---->
+      <a
+        class="h-8 w-8 text-[0] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
+        style="--url: url(./{{ . }}.svg)"
+        href="{{ if eq . `rss` }}{{ `index.xml` | absURL }}{{ else if eq . `mastodon` }}{{ index site.Params . }}{{ else }}https://{{ . }}.com/{{ if eq . `linkedin` }}in/{{ end }}{{ index site.Params . }}{{ end }}"
+        target="_blank"
+        rel="{{ if eq . `rss` }}alternate{{ else }}me{{ end }}"
+      >
+        {{ . }}
+      </a>
+      {{ end }}<!---->
+    </nav>
+    {{ end }}<!---->
+  </div>
+</header>
