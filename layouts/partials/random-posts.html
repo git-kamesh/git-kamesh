@@ -1,0 +1,47 @@
+{{/*
+  "Posts you might also like", ranked by shared tags. Overrides the theme's
+  random-posts.html (kept under the same name so single.html needs no change).
+
+  - Each shared tag scores 1 / (number of posts with that tag), so rare tags
+    count more than broad ones like "random-thought".
+  - A small recency term breaks ties in favour of newer posts.
+  - Candidates below the threshold are dropped, and the section is hidden when
+    nothing qualifies, rather than padding it with unrelated posts.
+  - Output is deterministic (no shuffle), so the same post always shows the
+    same related list between builds.
+*/}}
+{{ $threshold := 0.05 }}
+{{ $limit := 4 }}
+{{ $current := . }}
+{{ $myTags := $current.Params.tags | default (slice) }}
+{{ $scored := slice }}
+
+{{ range where site.RegularPages "Type" "posts" }}
+  {{ if ne .Permalink $current.Permalink }}
+    {{ $score := 0.0 }}
+    {{ range .Params.tags }}
+      {{ if in $myTags . }}
+        {{ $n := len (index $.Site.Taxonomies.tags (urlize .)) }}
+        {{ $score = add $score (div 1.0 (float $n)) }}
+      {{ end }}
+    {{ end }}
+    {{ if ge $score $threshold }}
+      {{ $rank := add $score (div (float .Date.Unix) 1e12) }}
+      {{ $scored = $scored | append (dict "page" . "rank" $rank) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ with first $limit (sort $scored "rank" "desc") }}
+<div class="related-posts">
+  <h2>Posts you might also like</h2>
+  <ul>
+    {{ range . }}
+    <li>
+      <a href="{{ .page.Permalink }}">{{ .page.Title }}</a>
+      <time>{{ .page.Date | time.Format ":date_medium" }}</time>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}
