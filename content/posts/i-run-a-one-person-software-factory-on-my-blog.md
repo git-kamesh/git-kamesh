@@ -5,7 +5,7 @@ date = "2026-11-28"
 lastmod = "2026-11-28"
 author = "Kamesh Sethupathi"
 tags = ["tech", "coding", "ai"]
-draft = true
+draft = false
 +++
 
 For most of my career, I wrote software one line at a time.
