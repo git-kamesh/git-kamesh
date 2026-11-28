@@ -8,7 +8,7 @@
   Falls asleep after 25s without pointer movement. Styles live in assets/custom.css
   ("Bubble creature"), which also explains the animation layers.
 */}}
-<button type="button" class="creature is-arrive" aria-label="Bloop, the bubble creature. Click to say hi">
+<button type="button" class="creature is-arrive" aria-label="Bloop, this blog's resident reader. Click to say hi">
   <span class="cr-fx" aria-hidden="true"></span>
   <span class="cr-say" aria-hidden="true"></span>
   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -110,7 +110,7 @@
 
     var HEARTS = ['❤'];
     var MIX = ['❤', '❤', '✦'];
-    var LINES = ['boop!', 'hehe', 'that tickles', 'hello, reader', 'again, again!', 'you found me'];
+    var LINES = ['boop!', 'hehe', 'that tickles', 'hello, reader', 'what are we reading?', 'I read everything here'];
     var SPINS = ['wheee!', 'weeee!', 'faster!'];
 
     function later(k, fn, ms) { clearTimeout(T[k]); T[k] = setTimeout(fn, ms); }
@@ -130,6 +130,22 @@
     function look(x, y) { setVar('--px', x.toFixed(2) + 'px'); setVar('--py', y.toFixed(2) + 'px'); }
     function face(x, y) { setVar('--fx', x.toFixed(2) + 'px'); setVar('--fy', y.toFixed(2) + 'px'); }
     function relax() { look(0, 0); face(0, 0); setVar('--lean', '0deg'); root.classList.remove('is-curious'); }
+
+    // ----- Memory: Bloop remembers who has been here and what they read -----
+    var mem = { visits: 0, last: 0, read: {} };
+    try { mem = Object.assign(mem, JSON.parse(localStorage.getItem('cr-mem') || '{}')); } catch (e) {}
+    function save() { try { localStorage.setItem('cr-mem', JSON.stringify(mem)); } catch (e) {} }
+    var isNew = mem.visits === 0;
+    if (Date.now() - mem.last > 30 * 60 * 1000) mem.visits++;
+    mem.last = Date.now();
+    save();
+    var here = window.location.pathname;
+    var article = document.querySelector('article');
+    var onPost = !!(article && article.querySelector('h1') && !document.querySelector('.post-card'));
+    function readCount() { return Object.keys(mem.read).length; }
+    function markRead(p) { if (!mem.read[p]) { mem.read[p] = 1; save(); } }
+    function short(s, n) { s = (s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '\u2026' : s; }
+    function plural(n) { return n + (n === 1 ? ' post' : ' posts'); }
 
     // ----- The clock -----
     var MEALS = [
@@ -463,7 +479,14 @@
               root.classList.add('is-sit');
               pulse('is-land', 400, true);
               follow(el);
-              at(700, function () { speak(pick(['nice view', 'cozy up here', 'hi from up here']), 1600); });
+              at(700, function () {
+                var a = el.matches && el.matches('.post-card') ? el.querySelector('a') : null;
+                if (a && a.pathname && Math.random() < 0.8) {
+                  speak(mem.read[a.pathname] ? 'you read this one' : 'haven\'t read this one yet?', 2200);
+                } else {
+                  speak(pick(['nice view', 'cozy up here', 'hi from up here']), 1600);
+                }
+              });
               clearTimeout(T.act);
               T.act = setTimeout(endAct, rand(7000, 11000));
             });
@@ -547,6 +570,7 @@
     // ----- The page around it: scrolling, finishing an article, the theme switch -----
     var lastSY = window.scrollY;
     var finished = false;
+    var halfway = false;
     window.addEventListener('scroll', function () {
       var sy = window.scrollY, dy = sy - lastSY;
       lastSY = sy;
@@ -560,12 +584,20 @@
       if (!finished && document.querySelector('article') && doc.scrollHeight > window.innerHeight * 1.8 &&
           sy + window.innerHeight >= doc.scrollHeight - 40) {
         finished = true;
+        if (onPost) markRead(here);
         if (reduce) return;
         if (busy === 'fly' || busy === 'peek') { burst(5, MIX); speak('you finished!', 2200); return; }
         cancelAct();
         pulse('is-happy', 1100, true); pulse('is-boop', 1000, true); pulse('is-spin', 1000, true);
         burst(6, MIX);
         speak('you finished!', 2200);
+        var rc = readCount();
+        if (onPost && rc > 1) setTimeout(function () { speak('that is ' + plural(rc) + ' now', 2200); }, 2600);
+      }
+      if (onPost && !halfway && !finished && doc.scrollHeight > window.innerHeight * 1.8 &&
+          (sy + window.innerHeight) / doc.scrollHeight > 0.5) {
+        halfway = true;
+        if (!busy && !has('is-sleepy')) { speak('halfway there', 1600); burst(1); }
       }
     }, { passive: true });
 
@@ -586,7 +618,25 @@
         startAct('wave');
         var seen = false;
         try { seen = sessionStorage.getItem('cr-hi') === '1'; sessionStorage.setItem('cr-hi', '1'); } catch (e) {}
-        if (!seen) { greeted = true; speak(greeting(), 2000); }
+        if (!seen) {
+          greeted = true;
+          if (isNew) {
+            speak('hi, I\'m Bloop', 2200);
+            setTimeout(function () { speak('I live here and read everything', 2800); }, 2600);
+          } else if (mem.visits > 1) {
+            speak('welcome back', 1800);
+            var n = readCount();
+            setTimeout(function () {
+              speak(n ? 'you have read ' + plural(n) + ' so far' : greeting(), 2600);
+            }, 2200);
+          } else {
+            speak(greeting(), 2000);
+          }
+          if (onPost) {
+            var h1 = article.querySelector('h1');
+            setTimeout(function () { speak('ooh, ' + short(h1 && h1.textContent, 30), 3000); }, isNew ? 6500 : 5000);
+          }
+        }
       }
     }
     setTimeout(arrive, reduce ? 0 : 1900);
