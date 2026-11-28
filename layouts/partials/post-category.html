@@ -1,0 +1,22 @@
+{{/*
+  Returns a post's visual category: tech, world, business, life or essay.
+  Generic tags such as "random-thought" are skipped, and the first meaningful
+  tag that maps to a category wins. Used by the post cover and the list cards.
+*/}}
+{{ $skip := slice "random-thought" "general" "nothing-2-something" }}
+{{ $categoryOf := dict
+  "algorithm" "tech" "jwt" "tech" "security" "tech" "javascript" "tech"
+  "privacy" "tech" "engineering" "tech" "coding" "tech" "tech" "tech"
+  "ai" "tech" "react" "tech" "react hook" "tech" "snippet" "tech" "devtool" "tech"
+  "geopolitics" "world"
+  "business" "business" "startup" "business" "leadership" "business"
+  "product" "business" "marketing" "business" "saas" "business"
+  "life" "life" "motivation" "life" "career" "life" "inspiration" "life"
+}}
+{{ $category := "essay" }}
+{{ range .Params.tags }}
+  {{ if and (eq $category "essay") (not (in $skip .)) }}
+    {{ with index $categoryOf . }}{{ $category = . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $category }}

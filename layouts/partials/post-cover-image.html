@@ -1,0 +1,35 @@
+{{/*
+  Renders a post's real photo, resized and compressed by Hugo to WebP.
+  Call with (dict "page" . "mode" "poster") for the post header poster,
+  or (dict "page" . "mode" "thumb") for list-card thumbnails.
+  Output is an <img>, so the browser never downloads the 1200px original.
+*/}}
+{{ $page := .page }}
+{{ $id := partial "post-cover-id.html" $page }}
+{{ $src := resources.Get (printf "covers/%s.jpg" $id) }}
+{{ if eq .mode "poster" }}
+  {{ $small := $src.Fill "720x405 webp q70" }}
+  {{ $large := $src.Fill "960x540 webp q70" }}
+  <img
+    class="post-cover-img"
+    src="{{ $large.RelPermalink }}"
+    srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} 960w"
+    sizes="(min-width: 768px) 720px, 100vw"
+    width="960"
+    height="540"
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+{{ else }}
+  {{ $thumb := $src.Fill "640x480 webp q70" }}
+  <img
+    class="post-card-thumb"
+    src="{{ $thumb.RelPermalink }}"
+    width="640"
+    height="480"
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+{{ end }}

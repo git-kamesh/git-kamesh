@@ -1,0 +1,11 @@
+{{/*
+  Returns the Pexels photo ID for a post's cover.
+  Lookup order: data/post_covers.yaml (by slug), then a category default.
+*/}}
+{{ $fallback := dict
+  "tech" "4974912" "world" "1620390" "business" "7693692" "life" "819635" "essay" "921716"
+}}
+{{ $category := partial "post-category.html" . }}
+{{ $mapped := "" }}
+{{ with site.Data.post_covers }}{{ with index . $.File.ContentBaseName }}{{ $mapped = . }}{{ end }}{{ end }}
+{{ return (or $mapped (index $fallback $category)) }}

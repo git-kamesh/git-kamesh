@@ -1,0 +1,16 @@
+{{/*
+  Poster shown above the body of a post with no lead image of its own.
+  The photo comes from data/post_covers.yaml (see partials/post-cover-image.html).
+  Only the category label is drawn over the photo, on a soft top-to-bottom shade.
+  The figure is decorative (aria-hidden) because the title is already the h1.
+*/}}
+{{ $labels := dict
+  "tech" "Engineering" "world" "Geopolitics" "business" "Business"
+  "life" "Life" "essay" "Essay"
+}}
+{{ $category := partial "post-category.html" . }}
+
+<figure class="post-cover post-cover--{{ $category }}" aria-hidden="true">
+  {{ partial "post-cover-image.html" (dict "page" . "mode" "poster") }}
+  <span class="post-cover-label">{{ index $labels $category }}</span>
+</figure>
