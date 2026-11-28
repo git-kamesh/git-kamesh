@@ -3,7 +3,7 @@
   Describes only what the page shows: the author, the site, and for each post
   its headline, dates, image and breadcrumb. Other pages render nothing.
 */}}
-{{ if or .IsHome (eq .Type "posts") (eq .Type "about") }}
+{{ if or .IsHome (and .IsPage (eq .Type "posts")) (and .IsPage (eq .Type "about")) }}
 {{ $base := absURL "" }}
 {{ $personID := print $base "#person" }}
 
@@ -30,7 +30,7 @@
   {{ $graph = $graph | append $site }}
 {{ end }}
 
-{{ if eq .Type "posts" }}
+{{ if and .IsPage (eq .Type "posts") }}
   {{ $lead := findRE `(?s)<img\s[^>]*src="[^"]+"` (substr .Content 0 600) 1 }}
   {{ $image := "" }}
   {{ with $lead }}
@@ -57,7 +57,7 @@
   {{ $graph = $graph | append $post }}
 {{ end }}
 
-{{ if eq .Type "about" }}
+{{ if and .IsPage (eq .Type "about") }}
   {{ $profile := dict
     "@type" "ProfilePage"
     "@id" (print .Permalink "#profile")
