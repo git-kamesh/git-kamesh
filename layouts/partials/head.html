@@ -128,6 +128,8 @@
   {{ end }}
   <!---->
 
+  {{/* Analytics only in production builds, so local dev sends nothing and loads no tag. */}}
+  {{ if hugo.IsProduction }}
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPKXTQPJ0F"></script>
   <script>
@@ -140,4 +142,5 @@
       gtag('config', 'G-JPKXTQPJ0F');
     }
   </script>
+  {{ end }}
 </head>
