@@ -5,8 +5,6 @@ I'm kamesh, a 29-year-old with an intention to enhance as a successful full-stac
 - 👯 I’m looking to collaborate on Full-stack web development
 - 💬 Ask me about Frontend and Backend Technologies 
 - 📫 How to reach me: [1234.kamesh@gmail.com](mailto:1234.kamesh@gmail.com)
-- 😄 Pronouns: He/Him
-- ⚡ Fun fact: Big fan of 🎶 and 🍲
 
 ## Find me around the web 🌍
 - [Website](https://kamesh.work)
