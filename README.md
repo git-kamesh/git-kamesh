@@ -9,7 +9,7 @@ I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stac
 - ⚡ Fun fact: Big fan of 🎶 and 🍲
 
 ## Find me around the web 🌍
-- [Website](https://kamesh.xyz)
+- [Website](https://kamesh.work)
 - [LinkedIn](https://www.linkedin.com/in/kameshsethupathi/)
 - [Twitter](https://twitter.com/kamesh_koops)
 
@@ -42,10 +42,10 @@ I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stac
 
 ## My Recent Blog posts ✍️
 - [kReact: Building your own React & Virtual DOM](https://kamesh-dev.medium.com/kreact-building-your-own-react-virtual-dom-b0376cbbd3c)
-- [Creating User-Centric Products: A Guide to Product Development and Marketing](https://kamesh.xyz/posts/user-centric-products/)
-- [WebPack Loader vs Plugin](https://kamesh.xyz/posts/webpack-plugin-vs-loader/)
-- [The Pitfalls of Blindly Following Hierarchy Trends in Startups](https://kamesh.xyz/posts/pitfalls-of-hierarchy-in-startup/)
-- [Controlling The Ureg to Quit](https://kamesh.xyz/posts/controlling-urge-to-quit/)
+- [Creating User-Centric Products: A Guide to Product Development and Marketing](https://kamesh.work/posts/user-centric-products/)
+- [WebPack Loader vs Plugin](https://kamesh.work/posts/webpack-plugin-vs-loader/)
+- [The Pitfalls of Blindly Following Hierarchy Trends in Startups](https://kamesh.work/posts/pitfalls-of-hierarchy-in-startup/)
+- [Controlling The Ureg to Quit](https://kamesh.work/posts/controlling-urge-to-quit/)
 
 
 ## Most used langauges

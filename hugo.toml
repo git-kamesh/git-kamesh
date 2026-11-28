@@ -1,7 +1,7 @@
 baseURL = "https://kamesh.work/"
 author = "Kamesh Sethupathi"
 paginate = 8
-languageCode = "en"
+locale = "en"
 DefaultContentLanguage = "en"
 enableInlineShortcodes = true
 enableRobotsTXT = true
