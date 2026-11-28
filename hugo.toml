@@ -15,6 +15,7 @@ title = "kamesh.work"
 
 [params]
   color = 'linen'
+  homeTitle = 'Kamesh Sethupathi: Frontend Engineering, Startups and Product Notes'
 
   github = 'git-kamesh'
   #instagram = 'nan.xiaobei'

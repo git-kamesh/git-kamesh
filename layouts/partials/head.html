@@ -1,0 +1,143 @@
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  <!-- Title -->
+  {{/* Home gets a descriptive title (homeTitle param). Paginated pages name their page number so titles stay unique. */}}
+  {{ $title := print .Title " - " site.Title }}
+  {{ if .IsHome }}{{ $title = site.Params.homeTitle | default site.Title }}{{ end }}
+  {{ if in (slice "home" "section" "taxonomy" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}{{ $title = print $title " (page " .PageNumber ")" }}{{ end }}{{ end }}{{ end }}
+  <title>{{ $title }}</title>
+
+  <!-- Meta -->
+  <meta name="theme-color" />
+
+  <!-- Author -->
+  {{ $site_author := or site.Params.name site.Title }}
+  <!---->
+  {{ if eq .Kind "page" }}
+  <meta name="description" content="{{ (.Description | default (.Summary | plainify)) | truncate 160 }}" />
+  <meta name="author" content="{{ or .Params.author $site_author }}" />
+  {{ else }}
+  <!---->
+  <meta
+    name="description"
+    content="{{ site.Params.description | default (print `A personal blog`) }}"
+  />
+  <meta name="author" content="{{ $site_author }}" />
+  {{ end }}
+
+  <meta content="True" name="HandheldFriendly" />
+  <meta content="index, follow" name="robots" />
+  <meta name="googlebot" content="index,follow">
+  <meta name="google" content="nositelinkssearchbox">
+  <meta content="global" name="distribution" />
+  <meta content="1 days" name="revisit" />
+  <meta content="1 days" name="revisit-after" />
+  <meta content="document" name="resource-type" />
+  <meta content="all" name="audience" />
+  <meta content="general" name="rating" />
+  <meta content="all" name="robots" />
+  <meta content="en-us" name="language" />
+  <meta content="INDIA" name="country" />
+  <meta content="320" name="MobileOptimized" />
+  <meta content="website" property="og:type" />
+
+  <link rel="alternate" type="application/rss+xml" title="Kamesh Sethupathi Blog - RSS" href="index.xml" />
+
+  <!-- CSS & JS -->
+  {{ $main := resources.Get "main.css" }}
+  <!---->
+  {{ $custom := resources.Get "custom.css" }}
+  <!---->
+  {{ $css := slice $main $custom | resources.Concat "main.css" | minify }}
+  <link rel="preload stylesheet" as="style" href="{{ $css.Permalink }}" />
+
+  <!-- Dark Icon -->
+  {{ $dark_icon := "theme.png" }}
+  <!---->
+  {{ if site.Params.monoDarkIcon }}{{ $dark_icon = "theme.svg" }}{{ end }}
+  <!---->
+  <link rel="preload" as="image" href="{{ $dark_icon | absURL }}" />
+
+  <!-- Avatar -->
+  {{ $avatar_url := $.Scratch.Get "avatar_url" }}
+  <!---->
+  {{ if $avatar_url }}
+  <link rel="preload" as="image" href="{{ $avatar_url }}" />
+  {{ end }}
+  <!---->
+
+  <!-- Social List -->
+  {{ range $.Scratch.Get "social_list" }}
+  <link rel="preload" as="image" href="{{ printf `%s.svg` . | absURL }}" />
+  {{ end }}
+  <!---->
+
+  <!-- Highlight JS -->
+  {{ if and .IsPage (not site.Params.disableHLJS) }}
+  <script
+    defer
+    src="{{ `highlight.min.js` | absURL }}"
+    onload="hljs.initHighlightingOnLoad();"
+  ></script>
+  {{ end }}
+
+  <!-- Math -->
+  {{ if or .Params.math site.Params.math }}
+  <!---->
+  {{ partial "math.html" . }}
+  <!---->
+  {{ end }}
+  <!---->
+
+  <!-- Favicon -->
+  <link rel="icon" href="{{ `favicon.ico` | absURL }}" />
+  <link rel="apple-touch-icon" href="{{ `apple-touch-icon.png` | absURL }}" />
+
+  <!-- Generator -->
+  {{ hugo.Generator }}
+
+  <!-- Production -->
+  {{ if or hugo.IsProduction (eq site.Params.env "production") }}
+  <!---->
+  {{ template "_internal/google_analytics.html" . }}
+  <!---->
+  {{ template "_internal/schema.html" . }}
+  <!---->
+  {{ template "_internal/opengraph.html" . }}
+  <!---->
+  {{ template "_internal/twitter_cards.html" . }}
+  <!-- RSS -->
+  {{ range .AlternativeOutputFormats }}
+  <link
+    rel="{{ .Rel }}"
+    type="{{ .MediaType.Type }}"
+    href="{{ .Permalink }}"
+    title="{{ site.Title }}"
+  />
+  {{ end }}
+  <!-- Canonical -->
+  {{ $canonical := .Permalink }}
+  {{ if in (slice "home" "section" "taxonomy" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end }}{{ end }}
+  <link rel="canonical" href="{{ $canonical }}" />
+  {{ end }}
+  <!---->
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPKXTQPJ0F"></script>
+  <script>
+    if(window.location.origin == 'https://kamesh.work') {
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-JPKXTQPJ0F');
+    }
+  </script>
+</head>

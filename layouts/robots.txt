@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /search
+Allow: /
+
+Sitemap: {{ site.Home.Sitemap.Filename | absURL }}

@@ -7,5 +7,8 @@
 }}
 {{ $category := partial "post-category.html" . }}
 {{ $mapped := "" }}
-{{ with site.Data.post_covers }}{{ with index . $.File.ContentBaseName }}{{ $mapped = . }}{{ end }}{{ end }}
+{{/* Taxonomy and term pages have no file, so they take the category default. */}}
+{{ $slug := "" }}
+{{ with .File }}{{ $slug = .ContentBaseName }}{{ end }}
+{{ with site.Data.post_covers }}{{ with index . $slug }}{{ $mapped = . }}{{ end }}{{ end }}
 {{ return (or $mapped (index $fallback $category)) }}
