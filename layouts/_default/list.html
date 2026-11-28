@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ partial "jsonld.html" . }}
 
 <!-- Tag Title -->
 {{ if and .Title (eq .Type "tags") }}
