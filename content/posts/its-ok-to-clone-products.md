@@ -2,6 +2,7 @@
 title = "Its ok to copy! Its ok to clone products!"
 description = "Its ok to copy! Its ok to clone products! Through out our educational life we were programmed and cultivated into a mindset that copying is bad, copying is the worst thing you could ever do."
 date = "2024-03-27"
+lastmod = "2024-03-27"
 author = "Kamesh Sethupathi"
 tags = ["startup", "random-thought", "business", "product"]
 +++

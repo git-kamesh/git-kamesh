@@ -2,6 +2,7 @@
 title = "Common Mistakes in a Developer's Early Journey"
 description = "Explore the common mistakes that developers often make in their early journey and learn key insights to navigate these pitfalls. Discover the challenges of maintaining the same state data in multiple places and the detrimental effects on code understandability, debugging, and future enhancements. Uncover the best practices to ensure a solid foundation for your coding endeavors."
 date = "2023-11-12"
+lastmod = "2023-11-12"
 author = "Kamesh Sethupathi"
 tags = ["coding", "random-thought", "tech"]
 +++

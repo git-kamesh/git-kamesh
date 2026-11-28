@@ -2,6 +2,7 @@
 title = "AI Can Copy Emotion, But It Can't Feel It"
 description = "AI is here to stay and it keeps getting better. It can mimic emotion and automate repetitive work, but creativity and vision still belong to humans."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["ai", "tech", "random-thought"]
 +++

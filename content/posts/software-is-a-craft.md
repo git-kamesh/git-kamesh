@@ -2,6 +2,7 @@
 title = "Software Is a Craft: What a Movie Score Taught Me"
 description = "Every time I hear the Padayappa background score, I get goosebumps. It reminded me that software should be built as a craft, beautiful and joyful to use."
 date = "2024-10-28"
+lastmod = "2024-10-28"
 author = "Kamesh Sethupathi"
 tags = ["coding", "product", "random-thought"]
 +++

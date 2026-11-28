@@ -2,6 +2,7 @@
 title = "Why God Sends the Demon"
 description = "Why would God create demons? A light take on how the face of a company, like God, can stay the saviour by letting others take the hits."
 date = "2024-10-28"
+lastmod = "2024-10-28"
 author = "Kamesh Sethupathi"
 tags = ["random-thought", "business", "leadership"]
 +++

@@ -2,6 +2,7 @@
 title = "Just One Smart Move"
 description = "Persistence, coupled with a strategic and thoughtful mindset, can turn dead ends into breakthroughs."
 date = "2024-07-07"
+lastmod = "2024-07-07"
 author = "Kamesh Sethupathi"
 tags = ["snippet", "javascript"]
 +++

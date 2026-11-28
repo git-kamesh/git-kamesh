@@ -2,6 +2,7 @@
 title = "Thank You, Testsigma"
 description = "My last working day at Testsigma was on 17 April. This is a thank you to the people who trusted me early and gave me the space to build."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["career", "life"]
 +++

@@ -2,6 +2,7 @@
 title = "The War Starts the Day It Is Planned"
 description = "Ups and downs are normal. When I doubt the path, I go back to the plan I wrote long ago, and it reminds me how far I have come."
 date = "2024-10-28"
+lastmod = "2024-10-28"
 author = "Kamesh Sethupathi"
 tags = ["startup", "life", "random-thought"]
 +++

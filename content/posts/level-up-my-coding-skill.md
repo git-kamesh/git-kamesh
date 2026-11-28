@@ -2,6 +2,7 @@
 title = "Level Up Your Code Game: Easy Tips for Developer"
 description = "Hey fellow code warrior! I'm sharing some simple tricks that helped me level up. Remember, these are just ideas to spark your own coding adventure!"
 date = "2024-01-24"
+lastmod = "2024-01-24"
 author = "Kamesh Sethupathi"
 tags = ["coding", "javascript", "tech"]
 +++

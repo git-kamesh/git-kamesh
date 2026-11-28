@@ -2,6 +2,7 @@
 title = "Headcount Is Not Strength"
 description = "Most people judge a tech company by how many engineers it has. A small team that believes in its purpose can beat a bigger team of talented people who have stopped caring."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["leadership", "startup", "business"]
 +++

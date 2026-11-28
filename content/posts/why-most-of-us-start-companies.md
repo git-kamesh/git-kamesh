@@ -2,6 +2,7 @@
 title = "Why Most of Us Start Companies"
 description = "Most founders start a company for freedom: to express their ideas, test their beliefs, and build something valuable. Freedom is hard to keep when outside pressure takes over the direction."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["startup", "business", "random-thought"]
 +++

@@ -2,6 +2,7 @@
 title = "Dhirubhai Ambani: The Guru I Keep Coming Back To"
 description = "Everyone has a role model who keeps the dream alive. For me it is Dhirubhai Ambani, who built a business empire from almost nothing."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["business", "leadership", "inspiration"]
 +++

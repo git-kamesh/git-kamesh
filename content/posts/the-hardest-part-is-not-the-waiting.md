@@ -2,6 +2,7 @@
 title = "The Hardest Part Is Not the Waiting"
 description = "Most of us are waiting for a new idea, a dream, or a moment that changes everything. The hard part is continuing to believe while we wait."
 date = "2026-08-28"
+lastmod = "2026-08-28"
 author = "Kamesh Sethupathi"
 tags = ["life", "random-thought"]
 +++

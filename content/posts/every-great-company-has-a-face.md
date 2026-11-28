@@ -2,6 +2,7 @@
 title = "Every Great Company Needs a Face"
 description = "People remember Steve Jobs when they think of Apple. Companies need a face, and the vision and beliefs behind it matter as much as the product."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["business", "marketing", "random-thought"]
 +++

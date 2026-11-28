@@ -2,6 +2,7 @@
 title = "The Four Problems I Want to Solve Without Venture Capital"
 description = "I want to stay bootstrapped, keep ownership, attract strong people, and stay frugal. My answer is to share profit instead of company equity."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["startup", "business"]
 +++

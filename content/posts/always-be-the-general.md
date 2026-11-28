@@ -2,6 +2,7 @@
 title = "Business Is a War, So Always Be the General"
 description = "A short checklist for founders who run their business like a war: a clear vision, the right team, strategy over strength, and the discipline to know when to retreat."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["business", "leadership", "startup"]
 +++

@@ -2,6 +2,7 @@
 title = "Starting an Adventure: Exploring Startups, Coding, and More"
 description = "Join me on an exciting adventure as we delve into the world of startups, coding, and much more. Discover valuable insights, tips, and stories in the tech industry. Your journey begins here!"
 date = "2023-10-24"
+lastmod = "2023-10-24"
 author = "Kamesh Sethupathi"
 tags = ["general"]
 +++

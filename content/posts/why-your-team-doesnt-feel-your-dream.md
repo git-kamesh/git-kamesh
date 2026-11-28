@@ -2,6 +2,7 @@
 title = "Why Your Team Doesn't Feel Your Dream"
 description = "Most people do their job without much interest because they are stuck in a routine. Founders can't expect the same passion they feel, but they can cultivate it."
 date = "2024-10-28"
+lastmod = "2024-10-28"
 author = "Kamesh Sethupathi"
 tags = ["leadership", "business", "startup", "random-thought"]
 +++

@@ -2,6 +2,7 @@
 title = "Small customer are shock absorbers"
 description = "Small business customers may not generate massive individual transactions, but their collective strength provides crucial stability."
 date = "2024-01-31"
+lastmod = "2024-01-31"
 author = "Kamesh Sethupathi"
 tags = ["general", "business", "random-thought"]
 +++

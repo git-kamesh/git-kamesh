@@ -2,6 +2,7 @@
 title = "Business Is a War. Protect Yourself First."
 description = "Business is like crawling through a battlefield full of landmines. Financial backup and peace of mind matter more than courage, and survival is the first strategy."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["business", "startup", "leadership"]
 +++

@@ -2,6 +2,7 @@
 title = "Every New Layer Changes How We Think"
 description = "From punch cards to LLMs, every new layer in computing made building easier and changed how we think. The AI layer is different, and that changes how we should work."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["tech", "ai", "coding"]
 +++

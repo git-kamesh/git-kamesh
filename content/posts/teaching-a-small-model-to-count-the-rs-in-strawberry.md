@@ -2,6 +2,7 @@
 title = "Teaching a Small Model to Count the R's in Strawberry"
 description = "A small model usually miscounts the R's in strawberry. With a reasoning loop around it, the answer comes out right, and the early results are promising."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["ai", "coding", "tech"]
 +++

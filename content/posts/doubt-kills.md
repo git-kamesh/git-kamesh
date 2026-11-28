@@ -2,6 +2,7 @@
 title = "Believe Big, Doubt Small: Your Dream Journey Unleashed!"
 description = "Unlock the magic of believing in yourself. Embrace this short, sweet guide to defeating doubt, sticking to your plan, and savoring success piece by piece."
 date = "2023-12-15"
+lastmod = "2023-12-15"
 author = "Kamesh Sethupathi"
 tags = ["random-thought", "life"]
 +++

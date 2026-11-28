@@ -2,6 +2,7 @@
 title = "JavaScript Promises Are Like Ordering Biryani"
 description = "A promise is a receipt for something that hasn't arrived yet. Here is how then, catch and finally fit into ordering food, with a small example."
 date = "2024-10-28"
+lastmod = "2024-10-28"
 author = "Kamesh Sethupathi"
 tags = ["javascript", "coding"]
 +++

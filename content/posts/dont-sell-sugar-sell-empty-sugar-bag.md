@@ -2,6 +2,7 @@
 title = "Don't sell the sugar, sell the empty bag"
 description = "Don't sell the sugar, sell the empty bag"
 date = "2023-12-25"
+lastmod = "2023-12-25"
 author = "Kamesh Sethupathi"
 tags = ["nothing-2-something", "life", "business", "general"]
 +++

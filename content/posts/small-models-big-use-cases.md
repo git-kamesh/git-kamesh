@@ -2,6 +2,7 @@
 title = "Small Models, Big Use Cases"
 description = "Open LLMs can now run on our own computers. Small, focused models like Qwen2 and SmolLM show that a model doesn't need to be huge to be useful."
 date = "2024-10-28"
+lastmod = "2024-10-28"
 author = "Kamesh Sethupathi"
 tags = ["ai", "tech", "coding"]
 +++

@@ -2,6 +2,7 @@
 title = "If I Could Go Back to College Today"
 description = "More than five years have passed since college, but it still feels like yesterday. What would it be like to go back with the mindset and memories I have now?"
 date = "2025-12-28"
+lastmod = "2025-12-28"
 author = "Kamesh Sethupathi"
 tags = ["life", "random-thought"]
 +++

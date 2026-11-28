@@ -2,6 +2,7 @@
 title = "Human Attention Is the New Money"
 description = "Everyone talks about innovation, AI and scale. Nobody talks about the resource that is quietly running out: human attention."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["business", "tech", "random-thought"]
 +++

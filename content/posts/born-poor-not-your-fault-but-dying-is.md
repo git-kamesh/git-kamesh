@@ -2,6 +2,7 @@
 title = "Being Born Poor is Not Your Fault But Dying Poor is"
 description = "Discover how you can escape the cycle of poverty and build a brighter future through education, initiative, and income growth. Learn how to double your earnings, one step at a time."
 date = "2023-10-27"
+lastmod = "2023-10-27"
 author = "Kamesh Sethupathi"
 tags = ["random-thought", "life"]
 +++

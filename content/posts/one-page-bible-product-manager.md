@@ -2,6 +2,7 @@
 title = "Product Manager'w Bible : A 101 Guide"
 description = "To guide you through this endeavor, I've prepared a one-page bible that encapsulates key principles, strategies, and mindsets essential for a successful product management journey."
 date = "2023-12-08"
+lastmod = "2023-12-08"
 author = "Kamesh Sethupathi"
 tags = ["product", "javascript", "startup"]
 +++

@@ -2,6 +2,7 @@
 title = "The Pitfalls of Blindly Following Hierarchy Trends in Startups"
 description = "Discover why nurturing in-house talents and staying connected with end-users can be more valuable than excessive layers of hierarchy"
 date = "2023-10-26"
+lastmod = "2023-10-26"
 author = "Kamesh Sethupathi"
 tags = ["startup", "random-thought", "business"]
 +++

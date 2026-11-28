@@ -2,6 +2,7 @@
 title = "A Great Builder Imagines the People, Not Just the Product"
 description = "A great builder does not stop at what to build. He imagines how people will use it, feel it, and get changed by it."
 date = "2026-08-28"
+lastmod = "2026-08-28"
 author = "Kamesh Sethupathi"
 tags = ["startup", "business", "random-thought"]
 +++

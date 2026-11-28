@@ -2,6 +2,7 @@
 title = "A Company Is Not Just a Money Machine"
 description = "Many people see business as a game of chance. For me, a company is built on people, profit, purpose and growth, and I would rather go slower than lose that."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["business", "startup", "random-thought"]
 +++

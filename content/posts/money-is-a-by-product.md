@@ -2,6 +2,7 @@
 title = "Money Is a By-Product"
 description = "We build products to express our passion and curiosity. Money matters, but it is a by-product, and the first version should satisfy your inner drive."
 date = "2025-06-28"
+lastmod = "2025-06-28"
 author = "Kamesh Sethupathi"
 tags = ["startup", "product", "random-thought"]
 +++
