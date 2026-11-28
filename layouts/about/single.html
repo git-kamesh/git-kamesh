@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{ $d := hugo.Data.about }}
+
+<div class="about-page">
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="about-monogram" aria-hidden="true">KS</div>
+    <div class="about-hero-text">
+      <h1 class="about-name">{{ $d.profile.name }}</h1>
+      <p class="about-headline">{{ $d.profile.headline }}</p>
+      <p class="about-location">{{ $d.profile.location }}</p>
+      <ul class="about-links">
+        {{ range $d.profile.links }}
+        <li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="about-stats" aria-label="At a glance">
+    {{ range $d.stats }}
+    <div class="about-stat">
+      <span class="about-stat-value">{{ .value }}</span>
+      <span class="about-stat-label">{{ .label }}</span>
+    </div>
+    {{ end }}
+  </section>
+
+  <!-- Experience -->
+  <section class="about-block">
+    <h2 class="about-heading">Experience</h2>
+    <ol class="about-timeline">
+      {{ range $d.experience }}
+      <li class="about-job{{ if .current }} is-current{{ end }}">
+        <div class="about-job-head">
+          <h3 class="about-role">{{ .role }}</h3>
+          <span class="about-period">{{ .period }}</span>
+        </div>
+        <p class="about-company">{{ .company }}{{ with .location }} · {{ . }}{{ end }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  <!-- Skills -->
+  <section class="about-block">
+    <h2 class="about-heading">Skills</h2>
+    {{ range $d.skills }}
+    <div class="about-skill-group">
+      <h3 class="about-skill-title">{{ .group }}</h3>
+      <ul class="about-chips">
+        {{ range .items }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </section>
+
+  <!-- Education and languages -->
+  <section class="about-two">
+    <div class="about-card">
+      <h2 class="about-heading">Education</h2>
+      {{ range $d.education }}
+      <h3 class="about-role">{{ .school }}</h3>
+      <p class="about-company">{{ .degree }}</p>
+      <p class="about-period">{{ .period }}</p>
+      {{ end }}
+    </div>
+    <div class="about-card">
+      <h2 class="about-heading">Languages</h2>
+      <ul class="about-langs">
+        {{ range $d.languages }}
+        <li><span class="about-role">{{ .name }}</span> <span class="about-period">{{ .level }}</span></li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Narrative from content/about.md -->
+  <section class="about-prose">
+    {{ .Content }}
+  </section>
+
+</div>
+{{ end }}

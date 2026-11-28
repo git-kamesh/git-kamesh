@@ -17,6 +17,7 @@ Below, you'll find a display of my handmade creations, the products that I'm tru
 | [Gmeet](https://github.com/git-kamesh/gmeet) | Opensource | Google chrome extention to automate boring life 😉 |
 | [Class Landing](https://github.com/git-kamesh/classic-landing) | Opensource | 🚀 An opensource landing page for your business |
 | [kReact](https://github.com/git-kamesh/kReact) | Opensource | Let's learn React by building react within 100 lines of code 🏂🏻|
+| [Letmefix Browser](https://letmefix.io/browser) | Free browser extension | 🔎 Spotlight-style search for your tabs, bookmarks and history, with tab grouping and quick shortcuts. Currently in preview. |
 
 Feel free to explore, experiment, and if something catches your eye, don't hesitate to dig deeper. These are like my digital babies, and I'm thrilled to share them with you.
 

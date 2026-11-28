@@ -1,0 +1,55 @@
+# Structured profile data for the About page (layouts/about/single.html).
+# Edit values here; the page layout does the rest.
+profile:
+  name: Kamesh Sethupathi
+  headline: Frontend Engineer at Andromeda Security
+  location: Bengaluru, India
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/kameshsethupathi/
+    - label: GitHub
+      url: https://github.com/git-kamesh
+    - label: Email
+      url: mailto:1234.kamesh@gmail.com
+
+stats:
+  - value: "7+"
+    label: Years building for the web
+  - value: "3"
+    label: Companies shipped to
+  - value: "4"
+    label: Open-source projects
+
+experience:
+  - role: Member of Technical Staff
+    company: Andromeda Security
+    location: Bengaluru · Hybrid
+    period: Apr 2025 – Present
+    current: true
+  - role: Frontend Engineer
+    company: Testsigma
+    location: Bengaluru
+    period: Apr 2022 – Apr 2025
+  - role: Member of Technical Staff
+    company: Zoho
+    location: Tenkasi
+    period: May 2019 – Mar 2022
+
+skills:
+  - group: Frontend
+    items: [Vue, React, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Webpack, Web performance]
+  - group: Backend & data
+    items: [Node.js, Express.js, PHP, Python, MongoDB, MySQL, Firebase]
+  - group: Tools & other
+    items: [Electron, WordPress plugins, Figma, Git]
+
+education:
+  - school: VSB Engineering College
+    degree: B.E. Electronics and Communication Engineering
+    period: 2015 – 2019
+
+languages:
+  - name: English
+    level: Full professional
+  - name: Tamil
+    level: Native

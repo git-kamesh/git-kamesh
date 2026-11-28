@@ -1,4 +1,5 @@
 +++ 
+type = "about"
 title = "About"
 description = "I'm Kamesh Sethupathi, a tech enthusiast with a passion for coding, startups, and building products, sharing my experiences and insights on this platform."
 date = "2023-10-24"
