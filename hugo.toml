@@ -16,7 +16,6 @@ title = "kamesh.work"
 [params]
   color = 'linen'
 
-  twitter = 'kamesh_koops'
   github = 'git-kamesh'
   #instagram = 'nan.xiaobei'
   linkedin = 'kameshsethupathi'
@@ -36,6 +35,8 @@ staticDir = ['static']
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.extensions]
+      typographer = false
   [markup.highlight]
     style = "github-dark"
 

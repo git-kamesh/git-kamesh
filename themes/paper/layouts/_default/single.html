@@ -61,10 +61,6 @@
   {{ end }}<!---->
   {{ end }}
 
-  {{ with .Page.Permalink | urlize }}
-    <p align='center'><img src="https://visitor-badge.laobi.icu/badge?page_id={{ . }}" loading="lazy" alt="page views counter"></p>
-  {{ end }}
-
   <!-- Disqus -->
   {{ if and site.Config.Services.Disqus.Shortname (not (eq .Params.comments false)) }}
   <div class="mt-24" id="disqus_thread"></div>

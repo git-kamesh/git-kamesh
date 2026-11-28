@@ -1,17 +1,16 @@
-I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stack web developer. I love building full-stack web applications and mobile apps. I have proved my superiority in frontend technologies. I love to share my resources and expertise with the dev community. Open to all DMs on [Twitter](https://twitter.com/kamesh_koops)
+I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stack web developer. I love building full-stack web applications and mobile apps. I have proved my superiority in frontend technologies. I love to share my resources and expertise with the dev community. Open to all DMs
 
 - 🔭 I’m currently working as a front-end developer at [Testsigma](https://testsigma.com/)
 - 🌱 I’m currently learning Product Management, Marketing, and Designing
 - 👯 I’m looking to collaborate on Full-stack web development
 - 💬 Ask me about Frontend and Backend Technologies 
-- 📫 How to reach me: [1234.kamesh@gmail.com](mailto:1234.kamesh@gmail.com) & [Twitter @kamesh_koops](https://twitter.com/kamesh_koops)
+- 📫 How to reach me: [1234.kamesh@gmail.com](mailto:1234.kamesh@gmail.com)
 - 😄 Pronouns: He/Him
 - ⚡ Fun fact: Big fan of 🎶 and 🍲
 
 ## Find me around the web 🌍
 - [Website](https://kamesh.work)
 - [LinkedIn](https://www.linkedin.com/in/kameshsethupathi/)
-- [Twitter](https://twitter.com/kamesh_koops)
 
 ## My skills 🚀
 ![](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -51,4 +50,3 @@ I'm kamesh, a 27-year-old with an intention to enhance as a successful full-stac
 ## Most used langauges
 ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=git-kamesh&layout=compact&langs_count=8)
 
-<p align='center'><img src='https://visitor-badge.laobi.icu/badge?page_id=git-kamesh'></p>
