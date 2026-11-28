@@ -1,0 +1,63 @@
+{{/*
+  GA4 custom events for the blog. Reads data-track-* attributes on share and
+  contact links. Only runs when gtag is loaded (production on kamesh.work);
+  elsewhere it does nothing.
+    post_shared       share link clicked: share_channel, post_slug
+    contact_clicked   LinkedIn or email link clicked: contact_method, location
+    post_read         reader passes 75% of a post: post_slug (fires once per view)
+*/}}
+<script>
+(function () {
+  function send(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    params.transport_type = 'beacon';
+    window.gtag('event', name, params);
+  }
+
+  var path = window.location.pathname;
+  var isPost = path.indexOf('/posts/') === 0;
+  var postSlug = isPost ? path.split('/').filter(Boolean)[1] || '' : '';
+
+  document.addEventListener('click', function (event) {
+    var el = event.target.closest && event.target.closest('[data-track-share],[data-track-contact]');
+    if (!el) return;
+    if (el.hasAttribute('data-track-share')) {
+      send('post_shared', {
+        share_channel: el.getAttribute('data-track-share'),
+        post_slug: postSlug
+      });
+    } else {
+      send('contact_clicked', {
+        contact_method: el.getAttribute('data-track-contact'),
+        location: isPost ? 'post' : 'page'
+      });
+    }
+  });
+
+  // post_read: only on posts. Uses the post body section that sits directly
+  // under <article>, and fires once when the reader has scrolled past 75%.
+  var body = isPost ? document.querySelector('article > section') : null;
+  if (body) {
+    var sent = false;
+    var ticking = false;
+    var check = function () {
+      ticking = false;
+      if (sent) return;
+      var bottom = body.offsetTop + body.offsetHeight;
+      if (bottom > 0 && (window.scrollY + window.innerHeight) / bottom >= 0.75) {
+        sent = true;
+        send('post_read', { post_slug: postSlug });
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    var onScroll = function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(check);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    check();
+  }
+})();
+</script>
