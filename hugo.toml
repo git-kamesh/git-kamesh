@@ -1,4 +1,4 @@
-baseURL = "https://kamesh.xyz/"
+baseURL = "https://kamesh.work/"
 author = "Kamesh Sethupathi"
 paginate = 8
 languageCode = "en"
@@ -11,7 +11,7 @@ ignoreErrors = ["error-remote-getjson"]
 
 # ------------------------------
 theme = "paper"
-title = "Kamesh.xyz"
+title = "kamesh.work"
 
 [params]
   color = 'linen'
