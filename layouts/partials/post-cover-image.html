@@ -22,14 +22,19 @@
     decoding="async"
   />
 {{ else }}
-  {{ $thumb := $src.Fill "640x480 webp q70" }}
+  {{/* Phones get the 480px file; larger screens get 640px or 800px. */}}
+  {{ $t480 := $src.Fill "480x360 webp q70" }}
+  {{ $t640 := $src.Fill "640x480 webp q70" }}
+  {{ $t800 := $src.Fill "800x600 webp q70" }}
   <img
     class="post-card-thumb"
-    src="{{ $thumb.RelPermalink }}"
+    src="{{ $t640.RelPermalink }}"
+    srcset="{{ $t480.RelPermalink }} 480w, {{ $t640.RelPermalink }} 640w, {{ $t800.RelPermalink }} 800w"
+    sizes="(min-width: 768px) 640px, 100vw"
     width="640"
     height="480"
     alt=""
-    loading="lazy"
+    {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}
     decoding="async"
   />
 {{ end }}

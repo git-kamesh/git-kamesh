@@ -50,6 +50,8 @@
 {{/* Post card: photo thumbnail, title, excerpt and meta line. */}}
 {{ $excerpt := .Description | default (.Summary | plainify | truncate 150) }}
 {{ $lead := findRE `(?s)<img\s[^>]*src="[^"]+"` (substr .Content 0 600) 1 }}
+{{/* The first card on page 1 is above the fold and is usually the LCP image: load it eagerly. */}}
+{{ $eager := and (eq $paginator.PageNumber 1) (eq $index 0) }}
 
 <article class="post-card">
   {{ if $lead }}
@@ -57,11 +59,11 @@
     class="post-card-thumb"
     src="{{ replaceRE `(?s)^.*?src="([^"]+)".*$` "${1}" (index $lead 0) }}"
     alt=""
-    loading="lazy"
+    {{ if $eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}
     decoding="async"
   />
   {{ else }}
-  {{ partial "post-cover-image.html" (dict "page" . "mode" "thumb") }}
+  {{ partial "post-cover-image.html" (dict "page" . "mode" "thumb" "eager" $eager) }}
   {{ end }}
 
   <div class="post-card-body">
