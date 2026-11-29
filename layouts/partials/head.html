@@ -55,7 +55,9 @@
   {{ $custom := resources.Get "custom.css" }}
   <!---->
   {{ $css := slice $main $custom | resources.Concat "main.css" | minify }}
-  <link rel="preload stylesheet" as="style" href="{{ $css.Permalink }}" />
+  {{/* Inlined so the page does not wait on a separate stylesheet request (render-blocking).
+       url(./x) is rewritten to url(/x): the same file, but correct from any page depth. */}}
+  <style>{{ replace $css.Content "url(./" "url(/" | safeCSS }}</style>
 
   <!-- Dark Icon -->
   {{ $dark_icon := "theme.png" }}
