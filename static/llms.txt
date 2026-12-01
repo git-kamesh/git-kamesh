@@ -6,6 +6,7 @@
 
 - [Home](https://kamesh.work/): all posts, newest first
 - [About](https://kamesh.work/about/): background, roles, skills and education
+- [Resume](https://kamesh.work/resume/): experience, skills and projects, with a PDF download
 - [Products](https://kamesh.work/products/): past products and side projects
 - [RSS feed](https://kamesh.work/index.xml): new posts as they're published
 

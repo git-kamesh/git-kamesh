@@ -1,0 +1,108 @@
+{{ define "main" }}
+{{ $d := hugo.Data.resume }}
+{{ $p := . }}
+
+<article class="resume">
+  <header class="resume-head">
+    <div>
+      <h1>{{ $d.name }}</h1>
+      <p class="resume-title">{{ $d.title }}<span> · {{ $d.tagline }}</span></p>
+      <p class="resume-meta">{{ $d.location }}</p>
+    </div>
+    <a class="resume-download" href="{{ $d.pdf }}" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Download PDF
+    </a>
+  </header>
+
+  <p class="resume-links">
+    {{ range $i, $l := $d.links }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<a href="{{ $l.url }}" rel="me noopener"{{ if hasPrefix $l.url "mailto:" }} data-track-contact="email"{{ else if in $l.url "linkedin" }} data-track-contact="linkedin"{{ end }}>{{ $l.label }}</a>{{ end }}
+  </p>
+
+  <section class="resume-section">
+    <h2>Summary</h2>
+    {{ range $d.summary }}<p>{{ $p.RenderString . }}</p>{{ end }}
+    <ul class="resume-highlights">
+      {{ range $d.highlights }}
+      <li><strong>{{ .title }}</strong>{{ .text }}</li>
+      {{ end }}
+    </ul>
+  </section>
+
+  <section class="resume-section">
+    <h2>Experience</h2>
+    {{ range $d.experience }}
+    <div class="resume-job">
+      <div class="resume-row">
+        <p class="resume-company">{{ .company }} <span class="resume-role">· {{ .role }}{{ with .alias }} <span class="resume-dates">({{ . }})</span>{{ end }}</span></p>
+        <p class="resume-dates">{{ .period }} · {{ .location }}</p>
+      </div>
+      {{ with .sub }}
+      <div class="resume-row">
+        <p class="resume-role">{{ .role }}</p>
+        <p class="resume-dates">{{ .period }}</p>
+      </div>
+      {{ end }}
+      <p class="resume-context">{{ .context }}</p>
+      <ul class="resume-stack" aria-label="Stack">
+        {{ range .stack }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      <ul class="resume-bullets">
+        {{ range .bullets }}<li>{{ $p.RenderString . }}</li>{{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </section>
+
+  <section class="resume-section">
+    <h2>Skills</h2>
+    <dl class="resume-skills">
+      {{ range $d.skills }}
+      <dt>{{ .group }}</dt><dd>{{ .items }}</dd>
+      {{ end }}
+    </dl>
+  </section>
+
+  <section class="resume-section">
+    <h2>Projects</h2>
+    {{ range $d.projects }}
+    <div class="resume-project">
+      <div class="resume-row">
+        <p class="resume-project-name"><a href="{{ .url }}">{{ .name }}</a>{{ with .tag }} <span class="resume-dates">· {{ . }}</span>{{ end }}</p>
+        <p class="resume-dates">{{ .url | replaceRE "^https://" "" }}</p>
+      </div>
+      <p>{{ $p.RenderString .description }}</p>
+    </div>
+    {{ end }}
+  </section>
+
+  <section class="resume-section">
+    <h2>Writing</h2>
+    <ul class="resume-bullets">
+      {{ range $d.writing }}
+      <li><a href="{{ .url }}">{{ .title }}</a>{{ with .note }}, {{ . }}{{ end }}</li>
+      {{ end }}
+    </ul>
+  </section>
+
+  <div class="resume-two">
+    <section class="resume-section">
+      <h2>Education</h2>
+      <div class="resume-row">
+        <p class="resume-project-name">{{ $d.education.degree }}</p>
+        <p class="resume-dates">{{ $d.education.period }}</p>
+      </div>
+      <p>{{ $d.education.school }}</p>
+      <h2 class="resume-h2-gap">Languages</h2>
+      <p>{{ $d.languages }}</p>
+    </section>
+    <section class="resume-section">
+      <h2>Recognition</h2>
+      <p><strong>{{ $d.recognition.title }}</strong>. {{ $d.recognition.text }}</p>
+      <p><a href="{{ $d.recognition.url }}">{{ $d.recognition.url | replaceRE "^https://" "" }}</a></p>
+    </section>
+  </div>
+</article>
+
+{{ partial "tracking.html" . }}
+{{ end }}

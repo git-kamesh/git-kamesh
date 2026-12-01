@@ -1,0 +1,143 @@
+# Structured resume data for the /resume page (layouts/resume/single.html).
+# Mirrors the downloadable PDF (static/Kamesh_Sethupathi_Resume.pdf). When the PDF
+# changes, update the values here too. Strings accept inline Markdown.
+# The phone number is in the PDF only, to keep it off the public page.
+
+name: Kamesh Sethupathi
+title: Senior Frontend Engineer
+tagline: React · TypeScript · Vue
+location: Bengaluru, India
+pdf: /Kamesh_Sethupathi_Resume.pdf
+
+links:
+  - label: 1234.kamesh@gmail.com
+    url: mailto:1234.kamesh@gmail.com
+  - label: kamesh.work
+    url: https://kamesh.work
+  - label: github.com/git-kamesh
+    url: https://github.com/git-kamesh
+  - label: linkedin.com/in/kameshsethupathi
+    url: https://www.linkedin.com/in/kameshsethupathi/
+
+summary:
+  - "Senior frontend engineer with 7+ years building complex, data-heavy web applications, real-time systems and developer tools across three kinds of product: business SaaS (Zoho), developer tools (Testsigma) and identity security (Andromeda). Strong in frontend architecture: micro-frontends, tiny UI libraries, configurable data grids and editor-style interfaces such as a mobile device recorder and a block-based test editor."
+  - Self-taught since school, when I learned HTML, CSS, PHP and MySQL to build my own apps. I still build the tool the team is missing, from a Spotlight-style command center to a PR-review Slack bot, and I mentor junior engineers.
+
+highlights:
+  - title: Real-time
+    text: WebRTC audio, video and screen sharing in an embeddable widget
+  - title: Low-level UI
+    text: A ~1 KB React-like library, later open-sourced as kReact
+  - title: Editor-style UIs
+    text: Mobile device recorder on Fabric.js, Notion-style block editor
+  - title: Ships own products
+    text: Letmefix Browser, a Chrome extension with 230+ users
+
+experience:
+  - company: Andromeda Security
+    role: Member Technical Staff
+    alias: Senior Frontend Developer
+    period: Apr 2025 – Nov 2026
+    location: Bengaluru
+    context: Identity-security startup. The product maps the permissions that human and non-human identities hold across cloud and SaaS services, and ranks each identity by its risk (blast radius). Main modules are Just-in-Time access and User Access Review campaigns.
+    stack: [React, TypeScript, Configurable data grids, Dashboards, Slack API]
+    bullets:
+      - Major contributor to **User Access Review (UAR) campaigns**, tenant settings, column customization and risk dashboards with insight cards, in a team with no fixed module ownership, so I worked across most of the product.
+      - Designed a **configurable data-grid architecture** with saved column preferences, so the visible columns adapt to each UAR campaign type and each customer instead of being hard-coded per screen.
+      - On my own initiative, built an **internal Slack bot** that posts periodic open-PR digests and flags PRs left unreviewed for two days as critical, so reviews happen without manual nudging.
+      - Ramped up from no security background to working fluently with identity, permission and access-review concepts in a complex domain.
+
+  - company: Testsigma
+    role: Senior Frontend Engineer
+    period: Apr 2022 – Apr 2025
+    location: Bengaluru
+    context: Cloud test-automation platform for web, mobile and API testing. Joined during its high-growth startup phase and worked closely with the founders on product direction.
+    stack: [Fabric.js, Appium, Block-based editor, API testing, Chrome extension, Global search]
+    bullets:
+      - Owned the **mobile recorder** and the **test-authoring module** end to end, and helped revamp the front end of the platform.
+      - "**Mobile recorder:** rendered Appium screenshots with Fabric.js element overlays, relayed user actions to the backend and refreshed the screenshot and page source, so recording a test feels like using a real device."
+      - "**Test authoring:** built a Notion-style, block-based editor for writing test cases."
+      - Built a **Postman-like API testing module**.
+      - Built the UI for **testing agents**, the first version of Testsigma Alto (the platform's AI agents).
+      - Supported the recorder **Chrome extension** alongside the web app.
+      - Proposed and built **Command Center**, a Spotlight-style global search for navigation and actions across the app. [kamesh.work/r/ts-cmd](https://kamesh.work/r/ts-cmd)
+
+  - company: Zoho
+    role: Member Technical Staff
+    period: May 2019 – Mar 2022
+    location: Tenkasi
+    sub:
+      role: Intern
+      period: 2018 – 2019
+    context: Zoho SalesIQ, a live-chat and customer-support widget that businesses embed in their websites. Joined as an intern after reaching the Cliqtrix 2018 finals, and received a full-time offer from the internship.
+    stack: [JavaScript, WebRTC, WebSockets, REST, Micro-frontends, UI component library]
+    bullets:
+      - Built the **WebRTC media library** for agent-to-visitor audio calls, video calls and screen sharing inside the embeddable widget.
+      - The widget was legacy, framework-free JavaScript, and the call flows had many states and edge cases. Built a **tiny React-like library (~1 KB)** that separates logic, state and UI, which made the module predictable and much easier to change. Later refined it into **kReact**.
+      - Designed a **micro-frontend architecture** for the media library.
+      - Integrated **Telegram and Facebook** messaging channels into SalesIQ.
+      - Handled concurrent REST and WebSocket data flows for real-time features.
+      - "Learned to work as part of a large product team: testable code, a performance-first mindset, and code that others can read and maintain."
+
+skills:
+  - group: Languages
+    items: JavaScript, TypeScript, HTML, CSS, Sass
+  - group: Frameworks
+    items: React, Vue, Preact, Tailwind CSS, Fabric.js (canvas)
+  - group: State
+    items: Zustand, Redux, Pinia
+  - group: Architecture
+    items: Micro-frontends, component libraries, configurable data grids, block-based editors
+  - group: Real-time & APIs
+    items: WebRTC, WebSockets, REST
+  - group: Platform
+    items: Chrome extensions, Electron
+  - group: Tooling & DX
+    items: Git, Webpack, Rollup, Prettier, strict TypeScript, internal tools (Slack bots)
+  - group: Backend (working)
+    items: Node.js, Express, PHP, Python, MySQL, MongoDB, Firebase
+  - group: AI tooling
+    items: LLM APIs, Model Context Protocol (MCP), Ollama (local LLMs), AI-assisted development
+
+projects:
+  - name: Letmefix Browser
+    url: https://kamesh.work/r/browser
+    description: My own Chrome extension with **230+ users**. Spotlight-style search across tabs, bookmarks and history, plus tab management and quick actions, inspired by Arc's command bar.
+  - name: kReact
+    url: https://kamesh.work/r/kreact
+    description: A ~1 KB, Preact-inspired alternative to React, grown out of the UI library I built for Zoho's media module.
+  - name: Hulk
+    tag: college
+    url: https://kamesh.work/r/hulk
+    description: "\"Human Understandable Language Kit\", a programming language with a transpiler written in Python (Lark grammar) that compiles Hulk code to JavaScript, PHP, Python and CoffeeScript through a mapping file per target language."
+  - name: Jarvis
+    tag: college
+    url: https://kamesh.work/r/jarvis
+    description: "A voice personal assistant in Python: speech-to-text through the Windows speech bridge, and bag-of-words matching to classify the user's intent."
+  - name: Kodeboi Chat
+    tag: school, 12th standard
+    url: https://kamesh.work/r/kodeboi-chat
+    description: A WhatsApp-style mobile web chat app with chat requests, built in HTML, CSS, PHP, MySQL and jQuery, syncing messages by polling.
+
+writing:
+  - title: Teaching a Small Model to Count the R's in Strawberry
+    note: a reasoning loop around Llama 3.2 3B
+    url: https://kamesh.work/posts/teaching-a-small-model-to-count-the-rs-in-strawberry/
+  - title: Compressing and Decompressing User Permissions in JS
+    url: https://kamesh.work/posts/compress-user-permissions/
+  - title: Webpack Loader vs Plugin
+    url: https://kamesh.work/posts/webpack-plugin-vs-loader/
+  - title: Detecting and Adapting to Device Types with Custom Hooks
+    url: https://kamesh.work/posts/use-device-type-react-hook/
+
+education:
+  degree: B.E. Electronics & Communication Engineering
+  school: VSB Engineering College, Tamil Nadu
+  period: 2015 – 2019
+
+languages: English (full professional) · Tamil (native)
+
+recognition:
+  title: Zoho Cliqtrix 2018 finalist
+  text: Zoho's extension-building contest. Selected to present on the final day while in third year, which led to the Zoho internship and full-time offer.
+  url: https://kamesh.work/r/cliqtrix
