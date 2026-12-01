@@ -50,6 +50,12 @@ staticDir = ['static']
     weight = 10
 
   [[menu.main]]
+    identifier = "resume"
+    name = "Resume"
+    url = "/resume/"
+    weight = 50
+
+  [[menu.main]]
     identifier = "about"
     name = "About"
     url = "/about/"
