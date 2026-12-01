@@ -34,7 +34,7 @@
     {{ range $d.experience }}
     <div class="resume-job">
       <div class="resume-row">
-        <p class="resume-company">{{ .company }} <span class="resume-role">· {{ .role }}{{ with .alias }} <span class="resume-dates">({{ . }})</span>{{ end }}</span></p>
+        <p class="resume-company">{{ .company }} <span class="resume-role"><span class="resume-sep" aria-hidden="true">· </span>{{ .role }}{{ with .alias }} <span class="resume-dates">({{ . }})</span>{{ end }}</span></p>
         <p class="resume-dates">{{ .period }} · {{ .location }}</p>
       </div>
       {{ with .sub }}
