@@ -2,8 +2,8 @@
 # Edit values here; the page layout does the rest.
 profile:
   name: Kamesh Sethupathi
-  headline: Frontend Engineer at Andromeda Security
-  role: Frontend Engineer
+  headline: Senior Frontend Engineer · React · TypeScript · Vue
+  role: Senior Frontend Engineer
   location: Bengaluru, India
   city: Bengaluru
   since: "2019"
@@ -24,11 +24,10 @@ stats:
     label: Open-source projects
 
 experience:
-  - role: Member of Technical Staff
+  - role: Member Technical Staff (Senior Frontend Developer)
     company: Andromeda Security
     location: Bengaluru · Hybrid
-    period: Apr 2025 – Present
-    current: true
+    period: Apr 2025 – Nov 2026
   - role: Senior Frontend Engineer
     company: Testsigma
     location: Bengaluru
