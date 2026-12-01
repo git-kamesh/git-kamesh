@@ -1,6 +1,6 @@
 I'm kamesh, a 29-year-old with an intention to enhance as a successful full-stack web developer. I love building full-stack web applications and mobile apps. I have proved my superiority in frontend technologies. I love to share my resources and expertise with the dev community. Open to all DMs
 
-- 🔭 I’m currently working as a frontend engineer at [Andromeda Security](https://www.linkedin.com/in/kameshsethupathi/)
+- 🔭 Senior Frontend Engineer with 7+ years at Zoho, Testsigma and Andromeda Security ([LinkedIn](https://www.linkedin.com/in/kameshsethupathi/))
 - 🌱 I’m currently learning Product Management, Marketing, and Designing
 - 👯 I’m looking to collaborate on Full-stack web development
 - 💬 Ask me about Frontend and Backend Technologies 
