@@ -14,6 +14,7 @@ theme = "paper"
 title = "kamesh.work"
 
 [params]
+  mainSections = ['posts']
   color = 'linen'
   homeTitle = 'Kamesh Sethupathi: Frontend Engineering, Startups and Product Notes'
 

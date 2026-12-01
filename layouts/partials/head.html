@@ -10,7 +10,10 @@
   {{/* Home gets a descriptive title (homeTitle param). Paginated pages name their page number so titles stay unique. */}}
   {{ $title := print .Title " - " site.Title }}
   {{ if .IsHome }}{{ $title = site.Params.homeTitle | default site.Title }}{{ end }}
-  {{ if in (slice "home" "section" "taxonomy" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}{{ $title = print $title " (page " .PageNumber ")" }}{{ end }}{{ end }}{{ end }}
+  {{/* The home list shows posts only (see _default/list.html). Create its pager here with the same pages: a bare .Paginator would lock in a pager of every page, so non-post pages such as Resume would show up in the list. */}}
+  {{ $pager := "" }}
+  {{ if .IsHome }}{{ $pager = (.Paginate (where site.RegularPages "Type" "in" site.Params.mainSections)) }}{{ else if in (slice "section" "taxonomy" "term") .Kind }}{{ $pager = .Paginator }}{{ end }}
+  {{ with $pager }}{{ if gt .PageNumber 1 }}{{ $title = print $title " (page " .PageNumber ")" }}{{ end }}{{ end }}
   <title>{{ $title }}</title>
 
   <!-- Meta -->
@@ -126,7 +129,7 @@
   {{ end }}
   <!-- Canonical -->
   {{ $canonical := .Permalink }}
-  {{ if in (slice "home" "section" "taxonomy" "term") .Kind }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end }}{{ end }}
+  {{ with $pager }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end }}
   <link rel="canonical" href="{{ $canonical }}" />
   {{ end }}
   <!---->
