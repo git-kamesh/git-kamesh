@@ -103,6 +103,9 @@ projects:
   - name: Letmefix Browser
     url: https://kamesh.work/r/browser
     description: My own Chrome extension with **230+ users**. Spotlight-style search across tabs, bookmarks and history, plus tab management and quick actions, inspired by Arc's command bar.
+  - name: pin
+    url: https://kamesh.work/pin
+    description: A programming language with clean, indentation-based syntax that compiles to **TypeScript and WebAssembly**. Compiler written in Rust and shipped to Node and the browser as WebAssembly, with a formatter, a test runner, Vite, Rollup and webpack plugins, and a browser playground.
   - name: kReact
     url: https://kamesh.work/r/kreact
     description: A ~1 KB, Preact-inspired alternative to React, grown out of the UI library I built for Zoho's media module.
@@ -120,9 +123,6 @@ projects:
     description: A WhatsApp-style mobile web chat app with chat requests, built in HTML, CSS, PHP, MySQL and jQuery, syncing messages by polling.
 
 writing:
-  - title: Teaching a Small Model to Count the R's in Strawberry
-    note: a reasoning loop around Llama 3.2 3B
-    url: https://kamesh.work/posts/teaching-a-small-model-to-count-the-rs-in-strawberry/
   - title: Compressing and Decompressing User Permissions in JS
     url: https://kamesh.work/posts/compress-user-permissions/
   - title: Webpack Loader vs Plugin
