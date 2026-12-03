@@ -1473,8 +1473,8 @@ html.dark .prose mark {
 .resume .resume-highlights {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.6rem;
-  margin: 1.1rem 0 0;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1541,7 +1541,7 @@ html.dark .prose mark {
   text-underline-offset: 3px;
 }
 .resume .resume-context {
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
   font-size: 0.88rem;
   line-height: 1.55;
   font-style: italic;
@@ -1550,8 +1550,8 @@ html.dark .prose mark {
 .resume .resume-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.65rem 0 0;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1565,12 +1565,12 @@ html.dark .prose mark {
   color: var(--resume-accent);
 }
 .resume .resume-bullets {
-  margin: 0.8rem 0 0;
+  margin: 1.1rem 0 0;
   padding-left: 1.2rem;
   list-style: disc;
 }
 .resume .resume-bullets li {
-  margin: 0.4rem 0;
+  margin: 0.5rem 0;
   padding-left: 0.2rem;
 }
 .resume-bullets li::marker {
