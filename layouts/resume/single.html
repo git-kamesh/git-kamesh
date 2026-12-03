@@ -69,7 +69,7 @@
     <div class="resume-project">
       <div class="resume-row">
         <p class="resume-project-name"><a href="{{ .url }}">{{ .name }}</a>{{ with .tag }} <span class="resume-dates">· {{ . }}</span>{{ end }}</p>
-        <p class="resume-dates">{{ .url | replaceRE "^https://" "" }}</p>
+        <p class="resume-dates"><a href="{{ .url }}">{{ .url | replaceRE "^https://" "" }}</a></p>
       </div>
       <p>{{ $p.RenderString .description }}</p>
     </div>
