@@ -40,7 +40,7 @@ experience:
     period: Apr 2025 – Nov 2026
     location: Bengaluru
     context: Identity-security startup. The product maps the permissions that human and non-human identities hold across cloud and SaaS services, and ranks each identity by its risk (blast radius). Main modules are Just-in-Time access and User Access Review campaigns.
-    stack: [React, TypeScript, Configurable data grids, Dashboards, Slack API]
+    stack: [Vue 3 (Composition API), TypeScript, Configurable data grids, Dashboards, Slack API]
     bullets:
       - Major contributor to **User Access Review (UAR) campaigns**, tenant settings, column customization and risk dashboards with insight cards, in a team with no fixed module ownership, so I worked across most of the product.
       - Designed a **configurable data-grid architecture** with saved column preferences, so the visible columns adapt to each UAR campaign type and each customer instead of being hard-coded per screen.
@@ -70,7 +70,7 @@ experience:
       role: Intern
       period: 2018 – 2019
     context: Zoho SalesIQ, a live-chat and customer-support widget that businesses embed in their websites. Joined as an intern after reaching the Cliqtrix 2018 finals, and received a full-time offer from the internship.
-    stack: [JavaScript, WebRTC, WebSockets, REST, Micro-frontends, UI component library]
+    stack: [JavaScript, Vue 2 (agent app), WebRTC, WebSockets, REST, Micro-frontends, UI component library]
     bullets:
       - Built the **WebRTC media library** for agent-to-visitor audio calls, video calls and screen sharing inside the embeddable widget.
       - The widget was legacy, framework-free JavaScript, and the call flows had many states and edge cases. Built a **tiny React-like library (~1 KB)** that separates logic, state and UI, which made the module predictable and much easier to change. Later refined it into **kReact**.
