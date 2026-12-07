@@ -98,8 +98,10 @@
     </section>
     <section class="resume-section">
       <h2>Recognition</h2>
-      <p><strong>{{ $d.recognition.title }}</strong>. {{ $d.recognition.text }}</p>
-      <p><a href="{{ $d.recognition.url }}">{{ $d.recognition.url | replaceRE "^https://" "" }}</a></p>
+      {{ range $d.recognition }}
+      <p><strong>{{ .title }}</strong>. {{ .text }}</p>
+      <p><a href="{{ .url }}">{{ .url | replaceRE "^https://" "" }}</a></p>
+      {{ end }}
     </section>
   </div>
 </article>

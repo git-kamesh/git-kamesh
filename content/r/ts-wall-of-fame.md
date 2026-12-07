@@ -1,7 +1,7 @@
 +++
-title = "Kodeboi Grocery"
+title = "Testsigma Wall of Fame"
 type = "redirect"
-redirect_url = "https://apkpure.com/kodeboi-grocery/com.kodeboi.grocery"
+redirect_url = "https://lnkd.in/p/gg578Rp9"
 build = { list = "never", publishResources = false, render = "always" }
 sitemap = { disable = true }
 robotsNoIndex = true
