@@ -109,6 +109,10 @@ projects:
   - name: kReact
     url: https://kamesh.work/r/kreact
     description: A ~1 KB, Preact-inspired alternative to React, grown out of the UI library I built for Zoho's media module.
+  - name: Kodeboi Grocery
+    tag: 2020 – 2021
+    url: https://kamesh.work/r/kb-grocery
+    description: A grocery app built in 2020–2021, after the first COVID-19 wave. Removed from the Play Store; now on APKPure.
   - name: Hulk
     tag: college
     url: https://kamesh.work/r/hulk
