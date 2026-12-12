@@ -1,0 +1,10 @@
+{
+  "name": "kamesh-work",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:md": "node scripts/sanitize-md.mjs content",
+    "fix:md": "node scripts/sanitize-md.mjs content --write",
+    "test": "node --test scripts/test/md-sanitizer.test.mjs"
+  }
+}

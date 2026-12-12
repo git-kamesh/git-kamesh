@@ -40,7 +40,7 @@
     {{ $cover := resources.Get (printf "covers/%s.jpg" (partial "post-cover-id.html" .)) }}
     {{ $image = ($cover.Fill "1200x630 jpg q80").Permalink }}
   {{ end }}
-  {{ $desc := .Description | default (.Summary | plainify | truncate 160) }}
+  {{ $desc := .Description | default (.Summary | plainify | truncate 160 "...") }}
   {{ $post := dict
     "@type" "BlogPosting"
     "@id" (print .Permalink "#post")
